@@ -1,0 +1,37 @@
+
+# Homework 01 - Build and Verification Commands
+# Run from the hello-shared project directory.
+
+# 1. Select the AArch64 cross-compilation toolchain
+export CROSS_COMPILE=aarch64-linux-gnu-
+
+# 2. Verify compiler version
+"${CROSS_COMPILE}gcc" --version
+
+# 3. Clean previous build artifacts
+make clean
+
+# 4. Cross-compile the executable and shared library
+make
+
+# 5. Verify the architecture of both ELF files
+file hello
+file libmessage.so
+
+# 6. Inspect executable dependencies and RUNPATH
+"${CROSS_COMPILE}readelf" -d hello
+
+# 7. Inspect executable dynamic symbols
+"${CROSS_COMPILE}readelf" --dyn-syms --wide hello
+
+# 8. Inspect shared library dynamic symbols
+"${CROSS_COMPILE}readelf" --dyn-syms --wide libmessage.so
+
+# 9. Inspect shared library dependencies
+"${CROSS_COMPILE}readelf" -d libmessage.so
+
+# Optional hardware test (not required)
+# Copy hello and libmessage.so to the same directory
+# on a compatible AArch64 Linux target.
+# Run: ./hello
+# Expected output: Hello from a shared library!
