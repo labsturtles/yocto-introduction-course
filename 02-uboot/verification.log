@@ -1,0 +1,276 @@
+=== Module 02 - U-Boot Verification ===
+Date: 2026-12-17T14:22:45+01:00
+Version: v2024.10
+Commit: f919c3a889f0ec7d63a48b5d0ed064386b0980bd
+
+=== Build result ===
+Build exit status: 0
+
+=== Build configuration ===
+CONFIG_ARM=y
+CONFIG_ARM64=y
+CONFIG_POSITION_INDEPENDENT=y
+CONFIG_ARCH_BCM283X=y
+CONFIG_TARGET_RPI_ARM64=y
+CONFIG_DEFAULT_DEVICE_TREE="bcm2711-rpi-4-b"
+CONFIG_OF_BOARD=y
+
+=== Generated binaries ===
+-rw-rw-r-- 1 wion wion  36K Dec 17 13:46 build/arch/arm/dts/bcm2711-rpi-4-b.dtb
+-rwxrwxr-x 1 wion wion 5.9M Dec 17 13:46 build/u-boot
+-rw-rw-r-- 1 wion wion 620K Dec 17 13:46 build/u-boot.bin
+
+=== ELF verification ===
+build/u-boot: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), statically linked, with debug_info, not stripped
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          6184704 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         24
+  Section header string table index: 23
+
+build/u-boot:     file format elf64-littleaarch64
+architecture: aarch64, flags 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+start address 0x0000000000000000
+
+
+=== Raw binary verification ===
+Raw binary verification: OK
+
+=== Device Tree verification ===
+build/arch/arm/dts/bcm2711-rpi-4-b.dtb: Device Tree Blob version 17, size=36792, boot CPU=0, string block size=3104, DT structure block size=33616
+Raspberry Pi 4 Model B
+raspberrypi,4-model-b brcm,bcm2711
+
+=== SHA256 checksums ===
+15f4f6e50e261ffc3b1e4832e1f40493053948a567bae3169ee87174cf0c50e8  boot-files/u-boot.bin
+934b25784aed7d3df976d63cd3446e817e5d31e14c3230ee2217b7b33a7aadc0  boot-files/bcm2711-rpi-4-b.dtb
+7ef902d9807826440405fbd4fb46c74b57bddd392bdad9a5c67af59d54820736  u-boot.config
+
+=== Raspberry Pi Firmware ===
+Repository: https://github.com/raspberrypi/firmware.git
+Branch: master
+Commit: 65b6a5a78b5b8e9e9f1832ade0bb8749bca72c98
+Shallow repository: true
+65b6a5a kernel: Bump to 6.18.68
+
+=== Firmware files ===
+-rw-rw-r-- 1 wion wion 5.3K Dec 17 14:24 boot/fixup4.dat
+-rw-rw-r-- 1 wion wion 1.1K Dec 17 14:24 boot/overlays/disable-bt.dtbo
+-rw-rw-r-- 1 wion wion 2.2M Dec 17 14:24 boot/start4.elf
+
+=== Physical Hardware Verification ===
+
+Target board: Raspberry Pi 4 Model B
+Board revision: 0xB03112
+Processor: Broadcom BCM2711
+CPU: Quad-core ARM Cortex-A72
+Nominal RAM: 2 GB
+Architecture: ARM64
+U-Boot version: 2024.10
+Build date: Dec 17 2026 - 13:46:32 +0100
+
+=== Serial Console ===
+
+Interface: USB-UART TTL 3.3V
+Baud rate: 115200
+Data bits: 8
+Parity: None
+Stop bits: 1
+Flow control: None
+
+U-Boot interactive prompt: PASS
+Active serial driver: serial_bcm283x_mu
+Active serial device: serial@7e215040
+
+=== SD Card Verification ===
+
+SD card nominal capacity: 64 GB
+Reported capacity: 59.6 GiB
+MMC device: 1
+MMC controller: mmc@7e340000
+SD version: 3.0
+Bus speed: 50 MHz
+Bus width: 4-bit
+
+Partition table: DOS/MBR
+Partition number: 1
+Start sector: 2048
+Number of sectors: 522240
+Sector size: 512 bytes
+Partition type: 0x0C
+Partition UUID: ea6b1d01-01
+Filesystem: FAT32
+Volume label: UBOOT
+
+Boot files detected: 6/6
+Filesystem verification: PASS
+
+=== U-Boot Binary Verification ===
+
+Filename: u-boot.bin
+Size: 634376 bytes
+Load address: 0x00080000
+Read speed: 15.1 MiB/s
+Host CRC32: d47b0cf6
+Target CRC32: d47b0cf6
+CRC32 comparison: PASS
+
+=== Device Tree Verification ===
+
+Filename: bcm2711-rpi-4-b.dtb
+Size: 36792 bytes
+Load address: 0x02600000
+Read speed: 2.2 MiB/s
+FDT magic: 0xd00dfeed
+FDT version: 17
+Model: Raspberry Pi 4 Model B
+Compatible: raspberrypi,4-model-b, brcm,bcm2711
+CPU cores described: 4
+CPU compatible: arm,cortex-a72
+Host CRC32: 645bf541
+Target CRC32: 645bf541
+CRC32 comparison: PASS
+
+=== Additional Verification ===
+
+Driver model inspection: PASS
+Supported filesystems: FAT, EXT4
+Boot targets: mmc usb pxe dhcp
+
+=== Final Result ===
+
+U-Boot cross-compilation: PASS
+Boot image preparation: PASS
+Physical Raspberry Pi boot: PASS
+Interactive UART console: PASS
+SD card access: PASS
+U-Boot binary integrity check: PASS
+Device Tree integrity check: PASS
+
+Overall technical result: PASS
+
+=== Automated SD Image Generation ===
+
+Script: create-sd-image.sh
+Test date: 2026-12-18
+Image size: 256 MiB
+Partition table: MBR
+Partition start sector: 2048
+Partition end sector: 524287
+Partition size: 255 MiB
+Filesystem: FAT32
+Volume label: UBOOT
+
+Source files SHA256 verification: PASS (6/6)
+Image creation: PASS
+Partition creation: PASS
+Filesystem creation: PASS
+Boot files copy: PASS
+Copied files SHA256 verification: PASS (6/6)
+Loop device cleanup: PASS
+
+Original image SHA256:
+90144cfe68069abebc7c98bb7a0041bf2011ef8b4276a24192536dc75c919a7a
+
+Regenerated image SHA256:
+2d706585d42198a074f27926e0520d1458d6f12e355c0b6dd4e7ee35355b4032
+
+Script exit status: 0
+
+The regenerated image contains the same verified boot files
+and partition layout as the original image. Differences in
+filesystem metadata and disk identifiers may result in
+different image checksums.
+
+Physical boot testing was performed on the original image.
+
+Automated image generation test: PASS
+
+=== Raspberry Pi Bluetooth Overlay Investigation ===
+
+Firmware repository:
+https://github.com/raspberrypi/firmware.git
+
+Firmware commit:
+65b6a5a78b5b8e9e9f1832ade0bb8749bca72c98
+
+Linux repository:
+https://github.com/raspberrypi/linux.git
+
+Linux kernel version: 6.18.68
+
+Linux source commit:
+04e2f7d34355570454fa70d8d35d8da85e7307f4
+
+Source files:
+arch/arm/boot/dts/overlays/disable-bt-overlay.dts
+include/dt-bindings/gpio/gpio.h
+
+Original overlay size: 1073 bytes
+Recompiled overlay size: 1073 bytes
+
+Original SHA256:
+ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02
+
+Recompiled SHA256:
+ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02
+
+C preprocessing: PASS
+Device Tree compilation: PASS
+SHA256 comparison: PASS
+Byte-for-byte binary comparison: PASS
+
+=== Device Tree Overlay Compatibility ===
+
+Base Device Tree:
+boot-files/bcm2711-rpi-4-b.dtb
+
+Required symbols:
+
+uart0:      FOUND (/soc/serial@7e201000)
+uart1:      FOUND (/soc/serial@7e215040)
+uart0_pins: NOT FOUND
+bt:         NOT FOUND
+bt_pins:    NOT FOUND
+
+Available symbols: 2/5
+
+Overlay application test using fdtoverlay:
+
+Failed to apply 'boot-files/overlays/disable-bt.dtbo':
+FDT_ERR_NOTFOUND
+
+Overlay compatibility with the original U-Boot DTB: FAIL
+
+This confirms that libfdt cannot apply the overlay
+to the original U-Boot-generated Device Tree.
+
+This finding provides a possible explanation for the
+observed use of UART1 instead of UART0 during physical
+hardware verification.
+
+The internal firmware overlay application process was
+not directly observed.
+
+The original boot files remain unchanged.
+
+Physical U-Boot boot: PASS
+Interactive UART console: PASS
+Overlay binary reproducibility: PASS
+Overall homework technical result: PASS

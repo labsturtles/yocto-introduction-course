@@ -1,0 +1,238 @@
+============================================================
+Module 02 - U-Boot Build from Source
+Verification Commands
+Target: Raspberry Pi 4 Model B (ARM64)
+U-Boot version: v2024.10
+============================================================
+
+1. HOST ENVIRONMENT
+------------------------------------------------------------
+
+uname -m
+lsb_release -a
+git --version
+make --version
+aarch64-linux-gnu-gcc --version
+aarch64-linux-gnu-ld --version
+dtc --version
+python3 --version
+
+
+2. U-BOOT SOURCE VERIFICATION
+------------------------------------------------------------
+
+cd ~/Yocto/u-boot
+
+git remote -v
+git describe --tags --exact-match
+git rev-parse HEAD
+git rev-parse --is-shallow-repository
+git status --short
+
+cat doc/board/broadcom/raspberrypi.rst
+cat doc/build/gcc.rst
+cat configs/rpi_arm64_defconfig
+
+
+3. BUILD CONFIGURATION AND COMPILATION
+------------------------------------------------------------
+
+export CROSS_COMPILE=aarch64-linux-gnu-
+export ARCH=arm64
+
+make O=build rpi_arm64_defconfig
+make O=build -j$(nproc)
+
+grep -E '^CONFIG_(ARM|ARM64|ARCH_BCM283X|TARGET_RPI_ARM64|DEFAULT_DEVICE_TREE|OF_BOARD)=' build/.config
+
+
+4. BINARY VERIFICATION
+------------------------------------------------------------
+
+file build/u-boot
+aarch64-linux-gnu-readelf -h build/u-boot
+aarch64-linux-gnu-objdump -f build/u-boot
+
+cmp build/u-boot.bin build/u-boot-nodtb.bin
+
+ls -lh build/u-boot
+ls -lh build/u-boot.bin
+ls -lh build/arch/arm/dts/bcm2711-rpi-4-b.dtb
+
+file build/arch/arm/dts/bcm2711-rpi-4-b.dtb
+
+fdtget build/arch/arm/dts/bcm2711-rpi-4-b.dtb / model
+fdtget build/arch/arm/dts/bcm2711-rpi-4-b.dtb / compatible
+
+
+5. RASPBERRY PI FIRMWARE VERIFICATION
+------------------------------------------------------------
+
+cd ~/Yocto/firmware
+
+git remote -v
+git branch --show-current
+git rev-parse HEAD
+git rev-parse --is-shallow-repository
+
+ls -lh boot/start4.elf
+ls -lh boot/fixup4.dat
+ls -lh boot/overlays/disable-bt.dtbo
+
+
+6. BOOT FILES VERIFICATION
+------------------------------------------------------------
+
+cd ~/Yocto/yocto-introduction-course/02-uboot
+
+find boot-files -type f -printf '%P (%s bytes)\n' | sort
+
+cat boot-files/config.txt
+
+(
+    cd boot-files
+    sha256sum -c ../boot-files.sha256
+)
+
+python3 - <<'PY'
+import zlib
+from pathlib import Path
+
+for path in sorted(Path("boot-files").rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        crc = zlib.crc32(data) & 0xFFFFFFFF
+        print(f"{str(path):45s} CRC32: {crc:08x} Size: {len(data)} bytes")
+PY
+
+
+7. ORIGINAL SD IMAGE VERIFICATION
+------------------------------------------------------------
+
+ls -lh ~/Yocto/images/uboot-rpi4b.img
+
+parted ~/Yocto/images/uboot-rpi4b.img unit s print
+
+(
+    cd ~/Yocto/images
+    sha256sum -c \
+        ~/Yocto/yocto-introduction-course/02-uboot/sd-image.sha256
+)
+
+
+8. AUTOMATED SD IMAGE GENERATION
+------------------------------------------------------------
+
+cd ~/Yocto/yocto-introduction-course/02-uboot
+
+bash -n create-sd-image.sh
+
+./create-sd-image.sh \
+    "$HOME/Yocto/images/uboot-rpi4b-test.img"
+
+# The output image must not already exist.
+
+
+9. PHYSICAL HARDWARE VERIFICATION
+------------------------------------------------------------
+
+The following commands are executed directly in the
+U-Boot serial console, not in the Linux host terminal.
+
+Serial settings:
+    Baud rate: 115200
+    Data bits: 8
+    Parity: None
+    Stop bits: 1
+    Flow control: None
+
+Board information:
+
+version
+bdinfo
+printenv
+printenv bootcmd
+printenv boot_targets
+printenv bootdelay
+printenv baudrate
+printenv fdtfile
+printenv kernel_addr_r
+printenv fdt_addr_r
+printenv ramdisk_addr_r
+
+SD card verification:
+
+mmc list
+mmc dev 1
+mmc rescan
+mmc info
+mmc part
+part list mmc 1
+part uuid mmc 1:1
+
+Filesystem verification:
+
+fatinfo mmc 1:1
+fatls mmc 1:1
+fatls mmc 1:1 /overlays
+
+U-Boot binary verification:
+
+fatload mmc 1:1 0x00080000 u-boot.bin
+printenv filesize
+crc32 0x00080000 0x9ae08
+
+Expected CRC32: d47b0cf6
+
+Device Tree verification:
+
+fatload mmc 1:1 0x02600000 bcm2711-rpi-4-b.dtb
+printenv filesize
+crc32 0x02600000 0x8fb8
+
+Expected CRC32: 645bf541
+
+fdt addr 0x02600000
+fdt header
+fdt print / model
+fdt print / compatible
+fdt print /cpus
+
+Additional verification:
+
+coninfo
+dm tree
+fstypes
+help
+
+
+10. EXPECTED RESULTS
+------------------------------------------------------------
+
+U-Boot version: 2024.10
+Architecture: ARM64
+Board: Raspberry Pi 4 Model B
+SoC: Broadcom BCM2711
+CPU: 4 x ARM Cortex-A72
+Nominal RAM: 2 GB
+SD card: 64 GB
+MMC device: 1
+Partition table: DOS/MBR
+Filesystem: FAT32
+Volume label: UBOOT
+
+u-boot.bin:
+    Size: 634376 bytes
+    CRC32: d47b0cf6
+
+bcm2711-rpi-4-b.dtb:
+    Size: 36792 bytes
+    CRC32: 645bf541
+
+Host and target CRC32 comparison: PASS
+
+Overall technical result: PASS
+
+============================================================
+End of verification commands
+============================================================

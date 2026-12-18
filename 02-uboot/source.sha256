@@ -1,0 +1,3 @@
+5e94d99f4e4ea27d794d00fe0a9c80c5505f04ad5f39f6e5c839bcdb18cf01f7  source/raspberrypi-linux/disable-bt-overlay.dts
+5423b3866877ead0920ec978b5b072f06087443033a72445b39faed8f288ddc1  source/raspberrypi-linux/include/dt-bindings/gpio/gpio.h
+2e6f2bb4e67f17f1cc6ad73b17c400ae095279ef587fde2eefe29bf1e45092b3  source/u-boot-v2024.10.tar.gz

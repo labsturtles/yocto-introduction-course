@@ -1,0 +1,6 @@
+boot-files/bcm2711-rpi-4-b.dtb                CRC32: 645bf541 Size: 36792 bytes
+boot-files/config.txt                         CRC32: 3b424ebb Size: 65 bytes
+boot-files/fixup4.dat                         CRC32: a3ef2f67 Size: 5366 bytes
+boot-files/overlays/disable-bt.dtbo           CRC32: 0cf82752 Size: 1073 bytes
+boot-files/start4.elf                         CRC32: e34fb980 Size: 2235008 bytes
+boot-files/u-boot.bin                         CRC32: d47b0cf6 Size: 634376 bytes

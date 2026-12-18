@@ -1,0 +1,8 @@
+=== Preprocessing Device Tree source ===
+=== Compiling Device Tree overlay ===
+=== SHA256 verification ===
+ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02  /home/wion/Yocto/yocto-introduction-course/02-uboot/boot-files/overlays/disable-bt.dtbo
+ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02  /tmp/disable-bt-rebuilt.dtbo
+=== Binary comparison ===
+Overlay binary comparison: PASS
+=== Overlay build completed successfully ===
