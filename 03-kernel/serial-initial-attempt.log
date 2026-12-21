@@ -1,0 +1,267 @@
+Module 03 - The Linux Kernel
+Compiled from user-provided terminal excerpts; not an original continuous MobaXterm capture.
+Editorial headings and privacy redactions are marked. Missing output is not reconstructed.
+
+U-Boot> ext4ls mmc 0<INTERRUPT>
+U-Boot> ext4ls mmc 0:2 /lib/modules
+<DIR>       4096 .
+<DIR>       4096 ..
+<DIR>       4096 6.18.68-v8-javier-mainar
+U-Boot> part uuid mmc 0:2 rootuuid
+U-Boot> printenv rootuuid
+rootuuid=34ec5d80-02
+U-Boot> printenv kernel_addr_r
+kernel_addr_r=0x00080000
+U-Boot> printenv fdt_addr_r
+fdt_addr_r=0x02600000
+U-Boot> printenv fdt_addr
+fdt_addr=2eff1e00
+U-Boot> printenv fdtcoladdr
+## Error: "fdtcoladdr" not defined
+U-Boot> printenv rae
+## Error: "rae" not defined
+U-Boot> printenv fdt_high
+fdt_high=ffffffffffffffff
+U-Boot> fdt addr ${fdt_addr}
+Working FDT set to 2eff1e00
+U-Boot> fdt header
+magic:                  0xd00dfeed
+totalsize:              0xe127 (57639)
+off_dt_struct:          0x48
+off_dt_strings:         0xcccc
+off_mem_rsvmap:         0x28
+version:                17
+last_comp_version:      16
+boot_cpuid_phys:        0x0
+size_dt_strings:        0x145b
+size_dt_struct:         0xcc84
+number mem_rsv:         0x1
+
+U-Boot> fdt print / model
+model = "Raspberry Pi 4 Model B Rev 1.2"
+U-Boot> fdt print / compatible
+compatible = "raspberrypi,4-model-b", "brcm,bcm2711"
+U-Boot> fdt print /chosen
+chosen {
+        user-warnings = [46 61 69 6c 65 64 20 74 6f 20 6f 70 65 6e 20 63 6f 6d 6d 61 6e 64 20 6c 69 6e 65 20 66 69 6c 65 20 27 63 6d 64 6c 69 6e 65 2e 74 78 74 27 0a];
+        rng-seed = [REDACTED]
+        kaslr-seed = [REDACTED]
+        rpi-min-boot-ver = <0x00000000>;
+        rpi-sdram-size-gbit = <0x00000010>;
+        os_prefix = [00];
+        overlay_prefix = "overlays/";
+        rpi-boardrev-ext = <0x00000000>;
+        rpi-serial64 = [REDACTED]
+        log = <0x3ff80000 0x0007ffe0>;
+        stdout-path = "serial0:115200n8";
+        bootargs = "coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 bcm2708_fb.fbwidth=0 bcm2708_fb.fbheight=0 bcm2708_fb.fbswap=1 smsc95xx.macaddr=[MAC REDACTED] vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait";
+        phandle = <0x00000054>;
+        bootloader {
+                boot-mode = <0x00000001>;
+                version = "c2f8c388c4ee37ad709ace403467d163e8dd91ce";
+                capabilities = <0x0000001f>;
+                update-timestamp = <0x60ebe108>;
+                build-timestamp = <0x608adaad>;
+                tryboot = <0x00000000>;
+                rsts = <0x00001000>;
+                partition = <0x00000000>;
+        };
+};
+U-Boot> fdt print /aliases
+aliases {
+        serial0 = "/soc/serial@7e201000";
+        serial1 = "/soc/serial@7e215040";
+        emmc2bus = "/emmc2bus";
+        ethernet0 = "/scb/ethernet@7d580000";
+        pcie0 = "/scb/pcie@7d500000";
+        blconfig = "/reserved-memory/nvram@0";
+        blpubkey = "/reserved-memory/nvram@1";
+        bluetooth = "/soc/serial@7e201000/bluetooth";
+        aux = "/soc/aux@7e215000";
+        sound = "/soc/sound";
+        soc = "/soc";
+        dma = "/soc/dma-controller@7e007000";
+        watchdog = "/soc/watchdog@7e100000";
+        random = "/soc/rng@7e104000";
+        mailbox = "/soc/mailbox@7e00b880";
+        gpio = "/soc/gpio@7e200000";
+        uart0 = "/soc/serial@7e201000";
+        uart1 = "/soc/serial@7e215040";
+        sdhost = "/soc/mmc@7e202000";
+        mmc = "/soc/mmc@7e300000";
+        mmc1 = "/soc/mmcnr@7e300000";
+        mmc0 = "/emmc2bus/mmc@7e340000";
+        i2s = "/soc/i2s@7e203000";
+        i2c0 = "/soc/i2c0mux/i2c@0";
+        i2c1 = "/soc/i2c@7e804000";
+        i2c10 = "/soc/i2c0mux/i2c@1";
+        i2c = "/soc/i2c@7e804000";
+        spi0 = "/soc/spi@7e204000";
+        spi1 = "/soc/spi@7e215080";
+        spi2 = "/soc/spi@7e2150c0";
+        usb = "/soc/usb@7e980000";
+        leds = "/leds";
+        fb = "/soc/fb";
+        thermal = "/soc/avs-monitor@7d5d2000/thermal";
+        axiperf = "/soc/axiperf";
+        uart2 = "/soc/serial@7e201400";
+        uart3 = "/soc/serial@7e201600";
+        uart4 = "/soc/serial@7e201800";
+        uart5 = "/soc/serial@7e201a00";
+        serial2 = "/soc/serial@7e201400";
+        serial3 = "/soc/serial@7e201600";
+        serial4 = "/soc/serial@7e201800";
+        serial5 = "/soc/serial@7e201a00";
+        mmc2 = "/soc/mmc@7e202000";
+        i2c3 = "/soc/i2c@7e205600";
+        i2c4 = "/soc/i2c@7e205800";
+        i2c5 = "/soc/i2c@7e205a00";
+        i2c6 = "/soc/i2c@7e205c00";
+        i2c20 = "/soc/i2c@7ef04500";
+        i2c21 = "/soc/i2c@7ef09500";
+        spi3 = "/soc/spi@7e204600";
+        spi4 = "/soc/spi@7e204800";
+        spi5 = "/soc/spi@7e204a00";
+        spi6 = "/soc/spi@7e204c00";
+        phandle = <0x0000004f>;
+};
+U-Boot> fdt print /soc/serial@7e201000 status
+status = "okay"
+U-Boot> fdt print /soc/serial@7e215040 status
+status = "disabled"
+U-Boot> fdt print /soc/serial@7e201000/bluetooth status
+status = "disabled"
+U-Boot> fatload mmc 0:1 ${kernel_addr_r} Image
+29182464 bytes read in 1241 ms (22.4 MiB/s)
+U-Boot> md.b ${kernel_addr_r} 40
+00080000: 4d 5a 40 fa 19 40 4f 14 00 00 00 00 00 00 00 00  MZ@..@O.........
+00080010: 00 00 c7 01 00 00 00 00 0a 00 00 00 00 00 00 00  ................
+00080020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00080030: 00 00 00 00 00 00 00 00 41 52 4d 64 40 00 00 00  ........ARMd@...
+U-Boot> crc32 ${kernel_addr_r} ${kernel_size}
+crc32 - checksum calculation
+
+Usage:
+crc32 address count [addr]
+    - compute CRC32 checksum [save at addr]
+U-Boot> fatload mmc 0:1 ${fdt_addr_r} bcm2711-rpi-4-b.dtb
+56431 bytes read in 19 ms (2.8 MiB/s)
+U-Boot> setenv loaded_dtb_size ${filesize}
+U-Boot> crc32 ${fdt_addr_r} ${loaded_dtb_size}
+CRC32 for 02600000 ... 0260dc6e ==> 8561ce0c
+U-Boot> fdt addr ${fdt_addr_r}
+Working FDT set to 2600000
+U-Boot> fdt header
+magic:                  0xd00dfeed
+totalsize:              0xdc6f (56431)
+off_dt_struct:          0x48
+off_dt_strings:         0xc934
+off_mem_rsvmap:         0x28
+version:                17
+last_comp_version:      16
+boot_cpuid_phys:        0x0
+size_dt_strings:        0x133b
+size_dt_struct:         0xc8ec
+number mem_rsv:         0x1
+
+U-Boot> fdt print / model
+model = "Raspberry Pi 4 Model B"
+U-Boot> fdt print /aliases serial0
+serial0 = "/soc/serial@7e215040"
+U-Boot> fdt addr ${fdt_addr}
+Working FDT set to 2eff1e00
+U-Boot> fdt print /aliases serial0
+serial0 = "/soc/serial@7e201000"
+U-Boot> fdt print /chosen
+chosen {
+        user-warnings = [46 61 69 6c 65 64 20 74 6f 20 6f 70 65 6e 20 63 6f 6d 6d 61 6e 64 20 6c 69 6e 65 20 66 69 6c 65 20 27 63 6d 64 6c 69 6e 65 2e 74 78 74 27 0a];
+        rng-seed = [REDACTED]
+        kaslr-seed = [REDACTED]
+        rpi-min-boot-ver = <0x00000000>;
+        rpi-sdram-size-gbit = <0x00000010>;
+        os_prefix = [00];
+        overlay_prefix = "overlays/";
+        rpi-boardrev-ext = <0x00000000>;
+        rpi-serial64 = [REDACTED]
+        log = <0x3ff80000 0x0007ffe0>;
+        stdout-path = "serial0:115200n8";
+        bootargs = "coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 bcm2708_fb.fbwidth=0 bcm2708_fb.fbheight=0 bcm2708_fb.fbswap=1 smsc95xx.macaddr=[MAC REDACTED] vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait";
+        phandle = <0x00000054>;
+        bootloader {
+                boot-mode = <0x00000001>;
+                version = "c2f8c388c4ee37ad709ace403467d163e8dd91ce";
+                capabilities = <0x0000001f>;
+                update-timestamp = <0x60ebe108>;
+                build-timestamp = <0x608adaad>;
+                tryboot = <0x00000000>;
+                rsts = <0x00001000>;
+                partition = <0x00000000>;
+        };
+};
+U-Boot> fatload mmc 0:1 ${kernel_addr_r} Image
+29182464 bytes read in 1240 ms (22.4 MiB/s)
+U-Boot> setenv kernel_size ${filesize}
+U-Boot> printenv kernel_size
+kernel_size=1bd4a00
+U-Boot> crc32 ${kernel_addr_r} ${kernel_size}
+CRC32 for 00080000 ... 01c549ff ==> 349e5fbe
+U-Boot> fdt addr ${fdt_addr}
+Working FDT set to 2eff1e00
+U-Boot> fdt header
+magic:                  0xd00dfeed
+totalsize:              0xe127 (57639)
+off_dt_struct:          0x48
+off_dt_strings:         0xcccc
+off_mem_rsvmap:         0x28
+version:                17
+last_comp_version:      16
+boot_cpuid_phys:        0x0
+size_dt_strings:        0x145b
+size_dt_struct:         0xcc84
+number mem_rsv:         0x1
+
+U-Boot> fdt print /chosen stdout-path
+stdout-path = "serial0:115200n8"
+U-Boot> fdt print /aliases serial0
+serial0 = "/soc/serial@7e201000"
+U-Boot> setenv fdt_high
+U-Boot> setenv bootargs console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+U-Boot> printenv bootargs
+bootargs=console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+U-Boot> printenv kernel_addr_r
+kernel_addr_r=0x00080000
+U-Boot> printenv kernel_size
+kernel_size=1bd4a00
+U-Boot> printenv fdt_addr
+fdt_addr=2eff1e00
+U-Boot> printenv rootud
+## Error: "rootud" not defined
+U-Boot> printenv bootars
+## Error: "bootars" not defined
+U-Boot> help booti
+booti - boot Linux kernel 'Image' format from memory
+
+Usage:
+booti [addr [initrd[:size]] [fdt]]
+    - boot Linux flat or compressed 'Image' stored at 'addr'
+        The argument 'initrd' is optional and specifies the address
+        of an initrd in memory. The optional parameter ':size' allows
+        specifying the size of a RAW initrd.
+        Currently only booting from gz, bz2, lzma and lz4 compression
+        types are supported. In order to boot from any of these compressed
+        images, user have to set kernel_comp_addr_r and kernel_comp_size environment
+        variables beforehand.
+        Since booting a Linux kernel requires a flat device-tree, a
+        third argument providing the address of the device-tree blob
+        is required. To boot a kernel with a device-tree blob but
+        without an initrd image, use a '-' for the initrd argument.
+
+U-Boot> booti ${kernel_addr_r} - ${fdt_addr}
+Moving Image from 0x80000 to 0x200000, end=1e70000
+## Flattened Device Tree blob at 2eff1e00
+   Booting using the fdt blob at 0x2eff1e00
+Working FDT set to 2eff1e00
+   Loading Device Tree to 0000000039eef000, end 0000000039f00126 ... OK
+Working FDT set to 39eef000
+
+Starting kernel ...

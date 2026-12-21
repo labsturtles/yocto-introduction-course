@@ -1,0 +1,74 @@
+# Module 03 - The Linux Kernel
+# Runtime verification commands
+
+uname -a
+uname -r
+uname -m
+cat /proc/version
+cat /proc/cmdline
+cat /etc/os-release
+
+# Hardware
+
+tr -d '\0' < /proc/device-tree/model
+lscpu
+nproc
+free -h
+
+# Storage
+
+lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS
+findmnt /
+findmnt /boot
+df -hT
+cat /etc/fstab
+
+# Kernel modules
+
+lsmod
+find "/lib/modules/$(uname -r)/kernel" -type f -name '*.ko.xz' | wc -l
+modinfo configs
+modinfo -F vermagic configs
+
+modprobe configs
+lsmod | grep '^configs'
+zcat /proc/config.gz | sha256sum
+modprobe -r configs
+
+# Artifact integrity
+
+sha256sum /boot/Image
+sha256sum /boot/u-boot.bin
+sha256sum /boot/bcm2711-rpi-4-b.dtb
+sha256sum /boot/overlays/disable-bt.dtbo
+
+# Serial console
+
+cat /sys/class/tty/console/active
+stty -F /dev/ttyAMA0 speed
+systemctl status serial-getty@ttyAMA0.service --no-pager
+
+# Ethernet and DNS
+
+ip -br link
+ip -br address
+ip route
+networkctl --no-pager list
+resolvectl status
+getent hosts deb.debian.org
+ping -c 4 deb.debian.org
+
+# System status
+
+systemctl is-system-running
+systemctl --failed --no-pager
+systemd-analyze time
+systemd-analyze blame --no-pager
+systemd-analyze critical-chain --no-pager
+
+# Kernel logs
+
+dmesg
+dmesg --level=emerg,alert,crit,err
+dmesg --level=warn
+journalctl -b -p err --no-pager

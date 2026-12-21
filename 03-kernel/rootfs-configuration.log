@@ -1,0 +1,59 @@
+=== MODULE 03 - ROOTFS CONFIGURATION ===
+=== CONFIGURATION DATE ===
+2026-12-21T18:34:07+01:00
+=== DEBIAN RELEASE ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+=== ARCHITECTURE ===
+arm64
+=== HOSTNAME ===
+rpi4-yocto
+=== HOSTS ===
+127.0.0.1 localhost
+127.0.1.1 rpi4-yocto
+
+::1 localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+=== TIMEZONE ===
+Europe/Madrid
+=== LOCALE ===
+LANG=C.UTF-8
+=== SYSTEMD VERSION ===
+systemd 257 (257.13-1~deb13u1)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
+=== DEFAULT TARGET ===
+multi-user.target
+=== SERIAL GETTY ===
+-rw-r--r-- 1 root root 1655 Apr 13  2026 /home/wion/Yocto/rootfs/usr/lib/systemd/system/serial-getty@.service
+=== NETWORK CONFIGURATION ===
+[Match]
+Name=eth* en*
+
+[Network]
+DHCP=yes
+=== NETWORK SERVICES ===
+enabled
+enabled
+=== FSTAB ===
+# Module 03 - The Linux Kernel
+# Raspberry Pi 4 Model B
+
+# <filesystem>  <mountpoint>  <type>  <options>  <dump>  <pass>
+LABEL=ROOTFS    /             ext4    defaults   0       1
+LABEL=BOOT      /boot         vfat    defaults   0       2
+=== INSTALLED PACKAGES ===
+126
+=== PACKAGE DATABASE CHECK ===
+=== ROOTFS OWNERSHIP ===
+root:root 755 /home/wion/Yocto/rootfs
+=== ROOTFS SIZE ===
+453M	/home/wion/Yocto/rootfs

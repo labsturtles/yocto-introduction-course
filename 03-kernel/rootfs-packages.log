@@ -1,0 +1,314 @@
+Reading package lists...
+Building dependency tree...
+util-linux is already the newest version (2.41.5-0+deb13u1).
+The following additional packages will be installed:
+  libapparmor1 libbpf1 libcap2-bin libcom-err2 libelf1t64 libext2fs2t64
+  libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1 libkmod2 libkrb5-3
+  libkrb5support0 libmnl0 libncursesw6 libproc2-0 libss2 libsystemd-shared
+  libtirpc-common libtirpc3t64 libunistring5 libusb-1.0-0 libxtables12 logsave
+Suggested packages:
+  gpart parted fuse2fs e2fsck-static libarchive13t64 python3:any krb5-doc
+  krb5-user libcryptsetup12 libdw1t64 libfido2-1 libgcrypt20 libip4tc2
+  libp11-kit0 libpwquality1 libqrencode4 libtss2-rc0t64 hunspell
+  systemd-container systemd-homed systemd-userdbd systemd-boot
+  systemd-resolved systemd-repart libtss2-tcti-device0 polkitd usbutils-py
+Recommended packages:
+  e2fsprogs-l10n linux-sysctl-defaults libpam-cap krb5-locales libgpm2 psmisc
+  default-dbus-system-bus | dbus-system-bus systemd-timesyncd | time-daemon
+  systemd-cryptsetup libpam-systemd libnss-systemd
+The following NEW packages will be installed:
+  dosfstools e2fsprogs ethtool iproute2 iputils-ping kmod less libapparmor1
+  libbpf1 libcap2-bin libcom-err2 libelf1t64 libext2fs2t64 libgssapi-krb5-2
+  libidn2-0 libk5crypto3 libkeyutils1 libkmod2 libkrb5-3 libkrb5support0
+  libmnl0 libncursesw6 libproc2-0 libss2 libsystemd-shared libtirpc-common
+  libtirpc3t64 libunistring5 libusb-1.0-0 libxtables12 logsave nano procps
+  systemd systemd-sysv udev usbutils
+0 upgraded, 37 newly installed, 0 to remove and 8 not upgraded.
+Need to get 12.4 MB of archives.
+After this operation, 56.7 MB of additional disk space will be used.
+Get:1 https://deb.debian.org/debian trixie/main arm64 libcom-err2 arm64 1.47.2-3+b12 [24.9 kB]
+Get:2 https://deb.debian.org/debian trixie/main arm64 libext2fs2t64 arm64 1.47.2-3+b12 [205 kB]
+Get:3 https://deb.debian.org/debian trixie/main arm64 libss2 arm64 1.47.2-3+b12 [29.4 kB]
+Get:4 https://deb.debian.org/debian trixie/main arm64 logsave arm64 1.47.2-3+b12 [24.8 kB]
+Get:5 https://deb.debian.org/debian trixie/main arm64 e2fsprogs arm64 1.47.2-3+b12 [565 kB]
+Get:6 https://deb.debian.org/debian trixie/main arm64 libsystemd-shared arm64 257.13-1~deb13u1 [1922 kB]
+Get:7 https://deb.debian.org/debian trixie/main arm64 libapparmor1 arm64 4.1.0-1 [42.9 kB]
+Get:8 https://deb.debian.org/debian trixie/main arm64 systemd arm64 257.13-1~deb13u1 [2921 kB]
+Get:9 https://deb.debian.org/debian trixie/main arm64 systemd-sysv arm64 257.13-1~deb13u1 [64.9 kB]
+Get:10 https://deb.debian.org/debian trixie/main arm64 libelf1t64 arm64 0.192-4 [189 kB]
+Get:11 https://deb.debian.org/debian trixie/main arm64 libbpf1 arm64 1:1.5.0-3 [159 kB]
+Get:12 https://deb.debian.org/debian trixie/main arm64 libmnl0 arm64 1.0.5-3 [11.9 kB]
+Get:13 https://deb.debian.org/debian-security trixie-security/main arm64 libkrb5support0 arm64 1.21.3-5+deb13u2 [33.2 kB]
+Get:14 https://deb.debian.org/debian-security trixie-security/main arm64 libk5crypto3 arm64 1.21.3-5+deb13u2 [82.2 kB]
+Get:15 https://deb.debian.org/debian trixie/main arm64 libkeyutils1 arm64 1.6.3-6 [9716 B]
+Get:16 https://deb.debian.org/debian-security trixie-security/main arm64 libkrb5-3 arm64 1.21.3-5+deb13u2 [309 kB]
+Get:17 https://deb.debian.org/debian-security trixie-security/main arm64 libgssapi-krb5-2 arm64 1.21.3-5+deb13u2 [128 kB]
+Get:18 https://deb.debian.org/debian trixie/main arm64 libtirpc-common all 1.3.6+ds-1 [11.0 kB]
+Get:19 https://deb.debian.org/debian trixie/main arm64 libtirpc3t64 arm64 1.3.6+ds-1 [79.1 kB]
+Get:20 https://deb.debian.org/debian trixie/main arm64 libxtables12 arm64 1.8.11-2 [30.6 kB]
+Get:21 https://deb.debian.org/debian trixie/main arm64 libcap2-bin arm64 1:2.75-10+deb13u1+b3 [35.6 kB]
+Get:22 https://deb.debian.org/debian trixie/main arm64 iproute2 arm64 6.15.0-1 [1050 kB]
+Get:23 https://deb.debian.org/debian trixie/main arm64 libunistring5 arm64 1.3-2 [453 kB]
+Get:24 https://deb.debian.org/debian trixie/main arm64 libidn2-0 arm64 2.3.8-2 [107 kB]
+Get:25 https://deb.debian.org/debian trixie/main arm64 iputils-ping arm64 3:20240905-3 [50.0 kB]
+Get:26 https://deb.debian.org/debian trixie/main arm64 libkmod2 arm64 34.2-2 [59.7 kB]
+Get:27 https://deb.debian.org/debian trixie/main arm64 kmod arm64 34.2-2 [90.3 kB]
+Get:28 https://deb.debian.org/debian trixie/main arm64 less arm64 668-1 [156 kB]
+Get:29 https://deb.debian.org/debian trixie/main arm64 libncursesw6 arm64 6.5+20250216-2 [124 kB]
+Get:30 https://deb.debian.org/debian trixie/main arm64 nano arm64 8.4-1+deb13u1 [636 kB]
+Get:31 https://deb.debian.org/debian trixie/main arm64 libproc2-0 arm64 2:4.0.4-9 [62.8 kB]
+Get:32 https://deb.debian.org/debian trixie/main arm64 procps arm64 2:4.0.4-9 [871 kB]
+Get:33 https://deb.debian.org/debian trixie/main arm64 udev arm64 257.13-1~deb13u1 [1397 kB]
+Get:34 https://deb.debian.org/debian trixie/main arm64 dosfstools arm64 4.2-1.2 [131 kB]
+Get:35 https://deb.debian.org/debian trixie/main arm64 ethtool arm64 1:6.14.2-1 [211 kB]
+Get:36 https://deb.debian.org/debian trixie/main arm64 libusb-1.0-0 arm64 2:1.0.28-1 [56.1 kB]
+Get:37 https://deb.debian.org/debian trixie/main arm64 usbutils arm64 1:018-2 [74.4 kB]
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+Preconfiguring packages ...
+Fetched 12.4 MB in 34s (369 kB/s)
+Selecting previously unselected package libcom-err2:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5513 files and directories currently installed.)
+Preparing to unpack .../libcom-err2_1.47.2-3+b12_arm64.deb ...
+Unpacking libcom-err2:arm64 (1.47.2-3+b12) ...
+Selecting previously unselected package libext2fs2t64:arm64.
+Preparing to unpack .../libext2fs2t64_1.47.2-3+b12_arm64.deb ...
+Adding 'diversion of /lib/aarch64-linux-gnu/libe2p.so.2 to /lib/aarch64-linux-gnu/libe2p.so.2.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/aarch64-linux-gnu/libe2p.so.2.3 to /lib/aarch64-linux-gnu/libe2p.so.2.3.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/aarch64-linux-gnu/libext2fs.so.2 to /lib/aarch64-linux-gnu/libext2fs.so.2.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/aarch64-linux-gnu/libext2fs.so.2.4 to /lib/aarch64-linux-gnu/libext2fs.so.2.4.usr-is-merged by libext2fs2t64'
+Unpacking libext2fs2t64:arm64 (1.47.2-3+b12) ...
+Selecting previously unselected package libss2:arm64.
+Preparing to unpack .../libss2_1.47.2-3+b12_arm64.deb ...
+Unpacking libss2:arm64 (1.47.2-3+b12) ...
+Selecting previously unselected package logsave.
+Preparing to unpack .../logsave_1.47.2-3+b12_arm64.deb ...
+Unpacking logsave (1.47.2-3+b12) ...
+Setting up libcom-err2:arm64 (1.47.2-3+b12) ...
+Setting up libext2fs2t64:arm64 (1.47.2-3+b12) ...
+Setting up libss2:arm64 (1.47.2-3+b12) ...
+Selecting previously unselected package e2fsprogs.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5548 files and directories currently installed.)
+Preparing to unpack .../e2fsprogs_1.47.2-3+b12_arm64.deb ...
+Unpacking e2fsprogs (1.47.2-3+b12) ...
+Selecting previously unselected package libsystemd-shared:arm64.
+Preparing to unpack .../libsystemd-shared_257.13-1~deb13u1_arm64.deb ...
+Unpacking libsystemd-shared:arm64 (257.13-1~deb13u1) ...
+Selecting previously unselected package libapparmor1:arm64.
+Preparing to unpack .../libapparmor1_4.1.0-1_arm64.deb ...
+Unpacking libapparmor1:arm64 (4.1.0-1) ...
+Setting up libsystemd-shared:arm64 (257.13-1~deb13u1) ...
+Selecting previously unselected package systemd.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5640 files and directories currently installed.)
+Preparing to unpack .../systemd_257.13-1~deb13u1_arm64.deb ...
+Unpacking systemd (257.13-1~deb13u1) ...
+Setting up libapparmor1:arm64 (4.1.0-1) ...
+Setting up systemd (257.13-1~deb13u1) ...
+Created symlink '/etc/systemd/system/getty.target.wants/getty@tty1.service' → '/usr/lib/systemd/system/getty@.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/remote-fs.target' → '/usr/lib/systemd/system/remote-fs.target'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pstore.service' → '/usr/lib/systemd/system/systemd-pstore.service'.
+Initializing machine ID from random generator.
+Creating group 'systemd-journal' with GID 999.
+Creating group 'systemd-network' with GID 998.
+Creating user 'systemd-network' (systemd Network Management) with UID 998 and GID 998.
+[0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc/profile.d.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc/ssh/ssh_config.d.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc/default.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /etc (owned by root) during canonicalization of etc.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/log.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/lock.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd/netif.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd/netif.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /run (owned by root) during canonicalization of run.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib/systemd.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/lib.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/log.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/cache.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/log/journal.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/log/journal.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /var (owned by root) during canonicalization of var/log/journal.[0m
+Selecting previously unselected package systemd-sysv.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6575 files and directories currently installed.)
+Preparing to unpack .../00-systemd-sysv_257.13-1~deb13u1_arm64.deb ...
+Unpacking systemd-sysv (257.13-1~deb13u1) ...
+Selecting previously unselected package libelf1t64:arm64.
+Preparing to unpack .../01-libelf1t64_0.192-4_arm64.deb ...
+Unpacking libelf1t64:arm64 (0.192-4) ...
+Selecting previously unselected package libbpf1:arm64.
+Preparing to unpack .../02-libbpf1_1%3a1.5.0-3_arm64.deb ...
+Unpacking libbpf1:arm64 (1:1.5.0-3) ...
+Selecting previously unselected package libmnl0:arm64.
+Preparing to unpack .../03-libmnl0_1.0.5-3_arm64.deb ...
+Unpacking libmnl0:arm64 (1.0.5-3) ...
+Selecting previously unselected package libkrb5support0:arm64.
+Preparing to unpack .../04-libkrb5support0_1.21.3-5+deb13u2_arm64.deb ...
+Unpacking libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libk5crypto3:arm64.
+Preparing to unpack .../05-libk5crypto3_1.21.3-5+deb13u2_arm64.deb ...
+Unpacking libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libkeyutils1:arm64.
+Preparing to unpack .../06-libkeyutils1_1.6.3-6_arm64.deb ...
+Unpacking libkeyutils1:arm64 (1.6.3-6) ...
+Selecting previously unselected package libkrb5-3:arm64.
+Preparing to unpack .../07-libkrb5-3_1.21.3-5+deb13u2_arm64.deb ...
+Unpacking libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libgssapi-krb5-2:arm64.
+Preparing to unpack .../08-libgssapi-krb5-2_1.21.3-5+deb13u2_arm64.deb ...
+Unpacking libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libtirpc-common.
+Preparing to unpack .../09-libtirpc-common_1.3.6+ds-1_all.deb ...
+Unpacking libtirpc-common (1.3.6+ds-1) ...
+Selecting previously unselected package libtirpc3t64:arm64.
+Preparing to unpack .../10-libtirpc3t64_1.3.6+ds-1_arm64.deb ...
+Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3 to /lib/aarch64-linux-gnu/libtirpc.so.3.usr-is-merged by libtirpc3t64'
+Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3.0.0 to /lib/aarch64-linux-gnu/libtirpc.so.3.0.0.usr-is-merged by libtirpc3t64'
+Unpacking libtirpc3t64:arm64 (1.3.6+ds-1) ...
+Selecting previously unselected package libxtables12:arm64.
+Preparing to unpack .../11-libxtables12_1.8.11-2_arm64.deb ...
+Unpacking libxtables12:arm64 (1.8.11-2) ...
+Selecting previously unselected package libcap2-bin.
+Preparing to unpack .../12-libcap2-bin_1%3a2.75-10+deb13u1+b3_arm64.deb ...
+Unpacking libcap2-bin (1:2.75-10+deb13u1+b3) ...
+Selecting previously unselected package iproute2.
+Preparing to unpack .../13-iproute2_6.15.0-1_arm64.deb ...
+Unpacking iproute2 (6.15.0-1) ...
+Selecting previously unselected package libunistring5:arm64.
+Preparing to unpack .../14-libunistring5_1.3-2_arm64.deb ...
+Unpacking libunistring5:arm64 (1.3-2) ...
+Selecting previously unselected package libidn2-0:arm64.
+Preparing to unpack .../15-libidn2-0_2.3.8-2_arm64.deb ...
+Unpacking libidn2-0:arm64 (2.3.8-2) ...
+Selecting previously unselected package iputils-ping.
+Preparing to unpack .../16-iputils-ping_3%3a20240905-3_arm64.deb ...
+Unpacking iputils-ping (3:20240905-3) ...
+Selecting previously unselected package libkmod2:arm64.
+Preparing to unpack .../17-libkmod2_34.2-2_arm64.deb ...
+Unpacking libkmod2:arm64 (34.2-2) ...
+Selecting previously unselected package kmod.
+Preparing to unpack .../18-kmod_34.2-2_arm64.deb ...
+Unpacking kmod (34.2-2) ...
+Selecting previously unselected package less.
+Preparing to unpack .../19-less_668-1_arm64.deb ...
+Unpacking less (668-1) ...
+Selecting previously unselected package libncursesw6:arm64.
+Preparing to unpack .../20-libncursesw6_6.5+20250216-2_arm64.deb ...
+Unpacking libncursesw6:arm64 (6.5+20250216-2) ...
+Selecting previously unselected package nano.
+Preparing to unpack .../21-nano_8.4-1+deb13u1_arm64.deb ...
+Unpacking nano (8.4-1+deb13u1) ...
+Selecting previously unselected package libproc2-0:arm64.
+Preparing to unpack .../22-libproc2-0_2%3a4.0.4-9_arm64.deb ...
+Unpacking libproc2-0:arm64 (2:4.0.4-9) ...
+Selecting previously unselected package procps.
+Preparing to unpack .../23-procps_2%3a4.0.4-9_arm64.deb ...
+Unpacking procps (2:4.0.4-9) ...
+Selecting previously unselected package udev.
+Preparing to unpack .../24-udev_257.13-1~deb13u1_arm64.deb ...
+Unpacking udev (257.13-1~deb13u1) ...
+Selecting previously unselected package dosfstools.
+Preparing to unpack .../25-dosfstools_4.2-1.2_arm64.deb ...
+Unpacking dosfstools (4.2-1.2) ...
+Selecting previously unselected package ethtool.
+Preparing to unpack .../26-ethtool_1%3a6.14.2-1_arm64.deb ...
+Unpacking ethtool (1:6.14.2-1) ...
+Selecting previously unselected package libusb-1.0-0:arm64.
+Preparing to unpack .../27-libusb-1.0-0_2%3a1.0.28-1_arm64.deb ...
+Unpacking libusb-1.0-0:arm64 (2:1.0.28-1) ...
+Selecting previously unselected package usbutils.
+Preparing to unpack .../28-usbutils_1%3a018-2_arm64.deb ...
+Unpacking usbutils (1:018-2) ...
+Setting up systemd-sysv (257.13-1~deb13u1) ...
+Setting up libkeyutils1:arm64 (1.6.3-6) ...
+Setting up libtirpc-common (1.3.6+ds-1) ...
+Setting up dosfstools (4.2-1.2) ...
+Setting up less (668-1) ...
+Setting up libelf1t64:arm64 (0.192-4) ...
+Setting up libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+Setting up libcap2-bin (1:2.75-10+deb13u1+b3) ...
+Setting up libproc2-0:arm64 (2:4.0.4-9) ...
+Setting up libunistring5:arm64 (1.3-2) ...
+Setting up libmnl0:arm64 (1.0.5-3) ...
+Setting up libncursesw6:arm64 (6.5+20250216-2) ...
+Setting up libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+Setting up libxtables12:arm64 (1.8.11-2) ...
+Setting up logsave (1.47.2-3+b12) ...
+Setting up nano (8.4-1+deb13u1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+Setting up procps (2:4.0.4-9) ...
+Setting up libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+Setting up libusb-1.0-0:arm64 (2:1.0.28-1) ...
+Setting up libbpf1:arm64 (1:1.5.0-3) ...
+Setting up libkmod2:arm64 (34.2-2) ...
+Setting up ethtool (1:6.14.2-1) ...
+Setting up e2fsprogs (1.47.2-3+b12) ...
+Created symlink '/etc/systemd/system/timers.target.wants/e2scrub_all.timer' → '/usr/lib/systemd/system/e2scrub_all.timer'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/e2scrub_reap.service' → '/usr/lib/systemd/system/e2scrub_reap.service'.
+Setting up libidn2-0:arm64 (2.3.8-2) ...
+Setting up kmod (34.2-2) ...
+Setting up usbutils (1:018-2) ...
+Setting up libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+Setting up udev (257.13-1~deb13u1) ...
+Creating group 'input' with GID 997.
+Creating group 'sgx' with GID 996.
+Creating group 'clock' with GID 995.
+Creating group 'kvm' with GID 994.
+Creating group 'render' with GID 993.
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/snd/seq.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/snd/timer.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/loop-control.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/net/tun.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/fuse.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/vfio/vfio.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/kvm.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/vhost-net.[0m
+[0;1;38:5:185mDetected unsafe path transition / (owned by 1000) → /dev (owned by root) during canonicalization of dev/vhost-vsock.[0m
+Setting up iputils-ping (3:20240905-3) ...
+Setting up libtirpc3t64:arm64 (1.3.6+ds-1) ...
+Setting up iproute2 (6.15.0-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+PACKAGES_EXIT_CODE=0

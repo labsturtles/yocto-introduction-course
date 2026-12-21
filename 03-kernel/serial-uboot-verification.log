@@ -1,0 +1,749 @@
+Module 03 - The Linux Kernel
+Compiled from user-provided terminal excerpts; not an original continuous MobaXterm capture.
+Editorial headings and privacy redactions are marked. Missing output is not reconstructed.
+
+
+U-Boot> version
+U-Boot 2024.10 (Dec 17 2026 - 13:46:32 +0100)
+
+U-Boot> bdinfo
+boot_params = 0x0000000000000100
+DRAM bank   = 0x0000000000000000
+-> start    = 0x0000000000000000
+-> size     = 0x000000003b400000
+DRAM bank   = 0x0000000000000001
+-> start    = 0x0000000040000000
+-> size     = 0x0000000040000000
+flashstart  = 0x0000000000000000
+flashsize   = 0x0000000000000000
+flashoffset = 0x0000000000000000
+baudrate    = 115200 bps
+relocaddr   = 0x000000003b34a000
+reloc off   = 0x000000003b34a000
+Build       = 64-bit
+current eth = ethernet@7d580000
+ethaddr     = [MAC REDACTED]
+IP addr     = <NULL>
+fdt_blob    = 0x000000003af37c20
+new_fdt     = 0x000000003af37c20
+fdt_size    = 0x000000000000e140
+Video       = fb inactive
+lmb_dump_all:
+ memory.cnt = 0x2 / max = 0x10
+ memory[0]      [0x0-0x3b3fffff], 0x3b400000 bytes flags: 0
+ memory[1]      [0x40000000-0x7fffffff], 0x40000000 bytes flags: 0
+ reserved.cnt = 0x5 / max = 0x10
+ reserved[0]    [0x0-0xfff], 0x00001000 bytes flags: 0
+ reserved[1]    [0x39f05000-0x3b3fffff], 0x014fb000 bytes flags: 0
+ reserved[2]    [0x3ef63080-0x3ef6346f], 0x000003f0 bytes flags: 4
+ reserved[3]    [0x40000000-0x7fffffff], 0x40000000 bytes flags: 0
+ reserved[4]    [0xfe100000-0xfe100fff], 0x00001000 bytes flags: 0
+devicetree  = board
+arch_number = 0x0000000000000000
+TLB addr    = 0x000000003b3f0000
+irq_sp      = 0x000000003af37c10
+sp start    = 0x000000003af37c10
+Early malloc usage: 960 / 2000
+U-Boot> coninfo
+List of available devices
+|-- serial@7e201000 (IO)
+|-- serial (IO)
+|   |-- stdin
+|   |-- stdout
+|   |-- stderr
+|-- nulldev (IO)
+U-Boot> printenv
+arch=arm
+baudrate=115200
+board=rpi
+board_name=4 Model B
+board_rev=0x11
+board_rev_scheme=1
+board_revision=0xB03112
+boot_targets=mmc usb pxe dhcp
+bootcmd=bootflow scan
+bootdelay=2
+cpu=armv8
+dhcpuboot=usb start; dhcp u-boot.uimg; bootm
+ethact=ethernet@7d580000
+ethaddr=[MAC REDACTED]
+fdt_addr=2eff1e00
+fdt_addr_r=0x02600000
+fdt_high=ffffffffffffffff
+fdtcontroladdr=3af37c20
+fdtfile=broadcom/bcm2711-rpi-4-b.dtb
+initrd_high=ffffffffffffffff
+kernel_addr_r=0x00080000
+loadaddr=0x1000000
+preboot=pci enum; usb start;
+pxefile_addr_r=0x02500000
+ramdisk_addr_r=0x02700000
+scriptaddr=0x02400000
+serial#= [REDACTED]
+soc=bcm283x
+stderr=serial,vidconsole
+stdin=serial,usbkbd
+stdout=serial,vidconsole
+usb_ignorelist=0x1050:*,
+usbethaddr=[MAC REDACTED]
+vendor=raspberrypi
+
+Environment size: 768/16380 bytes
+U-Boot> kernel_addr_r
+Unknown command 'kernel_addr_r' - try 'help'
+U-Boot> fdt_addr_r
+Unknown command 'fdt_addr_r' - try 'help'
+U-Boot> fdt_addr
+Unknown command 'fdt_addr' - try 'help'
+U-Boot> ramdisk_addr_r
+Unknown command 'ramdisk_addr_r' - try 'help'
+U-Boot> baudrate
+Unknown command 'baudrate' - try 'help'
+U-Boot>
+Unknown command 'baudrate' - try 'help'
+U-Boot>
+Unknown command 'baudrate' - try 'help'
+U-Boot> kernel_addr_r
+Unknown command 'kernel_addr_r' - try 'help'
+U-Boot> fdt_addr_r
+Unknown command 'fdt_addr_r' - try 'help'
+U-Boot> mmc list
+mmcnr@7e300000: 1
+mmc@7e340000: 0 (SD)
+U-Boot> mmc dev 1
+Card did not respond to voltage select! : -110
+U-Boot> mmc rescan
+U-Boot> mmc info
+Device: mmc@7e340000
+Manufacturer ID: 1b
+OEM: 534d
+Name: 00000
+Bus Speed: 50000000
+Mode: SD High Speed (50MHz)
+Rd Block Len: 512
+SD version 3.0
+High Capacity: Yes
+Capacity: 59.6 GiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+U-Boot> mmc part
+
+Partition Map for mmc device 0  --   Partition Type: DOS
+
+Part    Start Sector    Num Sectors     UUID            Type
+  1     2048            1048576         34ec5d80-01     0c Boot
+  2     1050624         7337984         34ec5d80-02     83
+U-Boot> fatinfo mmc 1:1
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+U-Boot> fatls mmc 1:1
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:1
+U-Boot> fatls mmc 1:1 /ove
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:1
+U-Boot> fatls mmc 1:1 /overlays
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:1
+U-Boot> ext4ls mmc 1:2 /
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:2
+U-Boot> ext4ls mmc 1:2 /etc
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:2
+U-Boot> ext4ls mmc 1
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1
+U-Boot> ext4ls mmc 1:2 /lib/modules
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+Couldn't find partition mmc 1:2
+U-Boot> part uuid mmc 1:2 rootuuid
+Card did not respond to voltage select! : -110
+** Bad device specification mmc 1 **
+U-Boot> printenv rootuuid
+## Error: "rootuuid" not defined
+U-Boot> dm tree
+ Class     Index  Probed  Driver                Name
+-----------------------------------------------------------
+ root          0  [ + ]   root_driver           root_driver
+ simple_bus    0  [ + ]   simple_bus            |-- soc
+ pinctrl       0  [ + ]   bcm283x_pinctrl       |   |-- gpio@7e200000
+ pinconfig     0  [   ]   pinconfig             |   |   |-- dpi-gpio0
+ pinconfig     1  [   ]   pinconfig             |   |   |-- emmc-gpio22
+ pinconfig     2  [   ]   pinconfig             |   |   |-- emmc-gpio34
+ pinconfig     3  [   ]   pinconfig             |   |   |-- emmc-gpio48
+ pinconfig     4  [   ]   pinconfig             |   |   |-- gpclk0-gpio4
+ pinconfig     5  [   ]   pinconfig             |   |   |-- gpclk1-gpio5
+ pinconfig     6  [   ]   pinconfig             |   |   |-- gpclk1-gpio42
+ pinconfig     7  [   ]   pinconfig             |   |   |-- gpclk1-gpio44
+ pinconfig     8  [   ]   pinconfig             |   |   |-- gpclk2-gpio6
+ pinconfig     9  [   ]   pinconfig             |   |   |-- gpclk2-gpio43
+ pinconfig    10  [   ]   pinconfig             |   |   |-- i2c0if-gpio0
+ pinconfig    11  [   ]   pinconfig             |   |   |-- i2c0if-gpio28
+ pinconfig    12  [   ]   pinconfig             |   |   |-- i2c0if-gpio44
+ pinconfig    13  [   ]   pinconfig             |   |   |-- i2c1-gpio2
+ pinconfig    14  [   ]   pinconfig             |   |   |-- i2c1-gpio44
+ pinconfig    15  [   ]   pinconfig             |   |   |-- jtag-gpio22
+ pinconfig    16  [   ]   pinconfig             |   |   |-- pcm-gpio18
+ pinconfig    17  [   ]   pinconfig             |   |   |-- pcm-gpio28
+ pinconfig    18  [   ]   pinconfig             |   |   |-- sdhost-gpio48
+ pinconfig    19  [   ]   pinconfig             |   |   |-- spi0-gpio7
+ pinconfig    20  [   ]   pinconfig             |   |   |-- spi0-gpio35
+ pinconfig    21  [   ]   pinconfig             |   |   |-- spi1-gpio16
+ pinconfig    22  [   ]   pinconfig             |   |   |-- spi2-gpio40
+ pinconfig    23  [   ]   pinconfig             |   |   |-- uart0-gpio14
+ pinconfig    24  [   ]   pinconfig             |   |   |-- uart0-ctsrts-gpio16
+ pinconfig    25  [   ]   pinconfig             |   |   |-- uart0-ctsrts-gpio30
+ pinconfig    26  [   ]   pinconfig             |   |   |-- uart0-gpio32
+ pinconfig    27  [   ]   pinconfig             |   |   |-- uart0-gpio36
+ pinconfig    28  [   ]   pinconfig             |   |   |-- uart0-ctsrts-gpio38
+ pinconfig    29  [   ]   pinconfig             |   |   |-- uart1-gpio14
+ pinconfig    30  [   ]   pinconfig             |   |   |-- uart1-ctsrts-gpio16
+ pinconfig    31  [   ]   pinconfig             |   |   |-- uart1-gpio32
+ pinconfig    32  [   ]   pinconfig             |   |   |-- uart1-ctsrts-gpio30
+ pinconfig    33  [   ]   pinconfig             |   |   |-- uart1-gpio40
+ pinconfig    34  [   ]   pinconfig             |   |   |-- uart1-ctsrts-gpio42
+ pinconfig    35  [   ]   pinconfig             |   |   |-- gpclk0-gpio49
+ pinconfig    36  [   ]   pinconfig             |   |   |   `-- pin-gpclk
+ pinconfig    37  [   ]   pinconfig             |   |   |-- gpclk1-gpio50
+ pinconfig    38  [   ]   pinconfig             |   |   |   `-- pin-gpclk
+ pinconfig    39  [   ]   pinconfig             |   |   |-- gpclk2-gpio51
+ pinconfig    40  [   ]   pinconfig             |   |   |   `-- pin-gpclk
+ pinconfig    41  [   ]   pinconfig             |   |   |-- i2c0if-gpio46
+ pinconfig    42  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    43  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    44  [   ]   pinconfig             |   |   |-- i2c1-gpio46
+ pinconfig    45  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    46  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    47  [   ]   pinconfig             |   |   |-- i2c3-gpio2
+ pinconfig    48  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    49  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    50  [   ]   pinconfig             |   |   |-- i2c3-gpio4
+ pinconfig    51  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    52  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    53  [   ]   pinconfig             |   |   |-- i2c4-gpio6
+ pinconfig    54  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    55  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    56  [   ]   pinconfig             |   |   |-- i2c4-gpio8
+ pinconfig    57  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    58  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    59  [   ]   pinconfig             |   |   |-- i2c5-gpio10
+ pinconfig    60  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    61  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    62  [   ]   pinconfig             |   |   |-- i2c5-gpio12
+ pinconfig    63  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    64  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    65  [   ]   pinconfig             |   |   |-- i2c6-gpio0
+ pinconfig    66  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    67  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    68  [   ]   pinconfig             |   |   |-- i2c6-gpio22
+ pinconfig    69  [   ]   pinconfig             |   |   |   |-- pin-sda
+ pinconfig    70  [   ]   pinconfig             |   |   |   `-- pin-scl
+ pinconfig    71  [   ]   pinconfig             |   |   |-- i2c-slave-gpio8
+ pinconfig    72  [   ]   pinconfig             |   |   |   `-- pins-i2c-slave
+ pinconfig    73  [   ]   pinconfig             |   |   |-- jtag-gpio48
+ pinconfig    74  [   ]   pinconfig             |   |   |   `-- pins-jtag
+ pinconfig    75  [   ]   pinconfig             |   |   |-- mii-gpio28
+ pinconfig    76  [   ]   pinconfig             |   |   |   `-- pins-mii
+ pinconfig    77  [   ]   pinconfig             |   |   |-- mii-gpio36
+ pinconfig    78  [   ]   pinconfig             |   |   |   `-- pins-mii
+ pinconfig    79  [   ]   pinconfig             |   |   |-- pcm-gpio50
+ pinconfig    80  [   ]   pinconfig             |   |   |   `-- pins-pcm
+ pinconfig    81  [   ]   pinconfig             |   |   |-- pwm0-0-gpio12
+ pinconfig    82  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    83  [   ]   pinconfig             |   |   |-- pwm0-0-gpio18
+ pinconfig    84  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    85  [   ]   pinconfig             |   |   |-- pwm1-0-gpio40
+ pinconfig    86  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    87  [   ]   pinconfig             |   |   |-- pwm0-1-gpio13
+ pinconfig    88  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    89  [   ]   pinconfig             |   |   |-- pwm0-1-gpio19
+ pinconfig    90  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    91  [   ]   pinconfig             |   |   |-- pwm1-1-gpio41
+ pinconfig    92  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    93  [   ]   pinconfig             |   |   |-- pwm0-1-gpio45
+ pinconfig    94  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    95  [   ]   pinconfig             |   |   |-- pwm0-0-gpio52
+ pinconfig    96  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    97  [   ]   pinconfig             |   |   |-- pwm0-1-gpio53
+ pinconfig    98  [   ]   pinconfig             |   |   |   `-- pin-pwm
+ pinconfig    99  [   ]   pinconfig             |   |   |-- rgmii-gpio35
+ pinconfig   100  [   ]   pinconfig             |   |   |   |-- pin-start-stop
+ pinconfig   101  [   ]   pinconfig             |   |   |   `-- pin-rx-ok
+ pinconfig   102  [   ]   pinconfig             |   |   |-- rgmii-irq-gpio34
+ pinconfig   103  [   ]   pinconfig             |   |   |   `-- pin-irq
+ pinconfig   104  [   ]   pinconfig             |   |   |-- rgmii-irq-gpio39
+ pinconfig   105  [   ]   pinconfig             |   |   |   `-- pin-irq
+ pinconfig   106  [   ]   pinconfig             |   |   |-- rgmii-mdio-gpio28
+ pinconfig   107  [   ]   pinconfig             |   |   |   `-- pins-mdio
+ pinconfig   108  [   ]   pinconfig             |   |   |-- rgmii-mdio-gpio37
+ pinconfig   109  [   ]   pinconfig             |   |   |   `-- pins-mdio
+ pinconfig   110  [   ]   pinconfig             |   |   |-- spi0-gpio46
+ pinconfig   111  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   112  [   ]   pinconfig             |   |   |-- spi2-gpio46
+ pinconfig   113  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   114  [   ]   pinconfig             |   |   |-- spi3-gpio0
+ pinconfig   115  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   116  [   ]   pinconfig             |   |   |-- spi4-gpio4
+ pinconfig   117  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   118  [   ]   pinconfig             |   |   |-- spi5-gpio12
+ pinconfig   119  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   120  [   ]   pinconfig             |   |   |-- spi6-gpio18
+ pinconfig   121  [   ]   pinconfig             |   |   |   `-- pins-spi
+ pinconfig   122  [   ]   pinconfig             |   |   |-- uart2-gpio0
+ pinconfig   123  [   ]   pinconfig             |   |   |   |-- pin-tx
+ pinconfig   124  [   ]   pinconfig             |   |   |   `-- pin-rx
+ pinconfig   125  [   ]   pinconfig             |   |   |-- uart2-ctsrts-gpio2
+ pinconfig   126  [   ]   pinconfig             |   |   |   |-- pin-cts
+ pinconfig   127  [   ]   pinconfig             |   |   |   `-- pin-rts
+ pinconfig   128  [   ]   pinconfig             |   |   |-- uart3-gpio4
+ pinconfig   129  [   ]   pinconfig             |   |   |   |-- pin-tx
+ pinconfig   130  [   ]   pinconfig             |   |   |   `-- pin-rx
+ pinconfig   131  [   ]   pinconfig             |   |   |-- uart3-ctsrts-gpio6
+ pinconfig   132  [   ]   pinconfig             |   |   |   |-- pin-cts
+ pinconfig   133  [   ]   pinconfig             |   |   |   `-- pin-rts
+ pinconfig   134  [   ]   pinconfig             |   |   |-- uart4-gpio8
+ pinconfig   135  [   ]   pinconfig             |   |   |   |-- pin-tx
+ pinconfig   136  [   ]   pinconfig             |   |   |   `-- pin-rx
+ pinconfig   137  [   ]   pinconfig             |   |   |-- uart4-ctsrts-gpio10
+ pinconfig   138  [   ]   pinconfig             |   |   |   |-- pin-cts
+ pinconfig   139  [   ]   pinconfig             |   |   |   `-- pin-rts
+ pinconfig   140  [   ]   pinconfig             |   |   |-- uart5-gpio12
+ pinconfig   141  [   ]   pinconfig             |   |   |   |-- pin-tx
+ pinconfig   142  [   ]   pinconfig             |   |   |   `-- pin-rx
+ pinconfig   143  [   ]   pinconfig             |   |   |-- uart5-ctsrts-gpio14
+ pinconfig   144  [   ]   pinconfig             |   |   |   |-- pin-cts
+ pinconfig   145  [   ]   pinconfig             |   |   |   `-- pin-rts
+ pinconfig   146  [   ]   pinconfig             |   |   |-- gpioout
+ pinconfig   147  [   ]   pinconfig             |   |   |-- alt0
+ pinconfig   148  [   ]   pinconfig             |   |   |-- dpi_18bit_cpadhi_gpio0
+ pinconfig   149  [   ]   pinconfig             |   |   |-- dpi_18bit_cpadhi_gpio2
+ pinconfig   150  [   ]   pinconfig             |   |   |-- dpi_18bit_gpio0
+ pinconfig   151  [   ]   pinconfig             |   |   |-- dpi_18bit_gpio2
+ pinconfig   152  [   ]   pinconfig             |   |   |-- dpi_16bit_gpio0
+ pinconfig   153  [   ]   pinconfig             |   |   |-- dpi_16bit_gpio2
+ pinconfig   154  [   ]   pinconfig             |   |   |-- dpi_16bit_cpadhi_gpio0
+ pinconfig   155  [   ]   pinconfig             |   |   |-- dpi_16bit_cpadhi_gpio2
+ pinconfig   156  [   ]   pinconfig             |   |   |-- spi0_pins
+ pinconfig   157  [   ]   pinconfig             |   |   |-- spi0_cs_pins
+ pinconfig   158  [   ]   pinconfig             |   |   |-- spi3_pins
+ pinconfig   159  [   ]   pinconfig             |   |   |-- spi3_cs_pins
+ pinconfig   160  [   ]   pinconfig             |   |   |-- spi4_pins
+ pinconfig   161  [   ]   pinconfig             |   |   |-- spi4_cs_pins
+ pinconfig   162  [   ]   pinconfig             |   |   |-- spi5_pins
+ pinconfig   163  [   ]   pinconfig             |   |   |-- spi5_cs_pins
+ pinconfig   164  [   ]   pinconfig             |   |   |-- spi6_pins
+ pinconfig   165  [   ]   pinconfig             |   |   |-- spi6_cs_pins
+ pinconfig   166  [   ]   pinconfig             |   |   |-- i2c0
+ pinconfig   167  [   ]   pinconfig             |   |   |-- i2c1
+ pinconfig   168  [   ]   pinconfig             |   |   |-- i2c3
+ pinconfig   169  [   ]   pinconfig             |   |   |-- i2c4
+ pinconfig   170  [   ]   pinconfig             |   |   |-- i2c5
+ pinconfig   171  [   ]   pinconfig             |   |   |-- i2c6
+ pinconfig   172  [   ]   pinconfig             |   |   |-- i2s
+ pinconfig   173  [ + ]   pinconfig             |   |   |-- sdio_pins
+ pinconfig   174  [   ]   pinconfig             |   |   |-- uart2_pins
+ pinconfig   175  [   ]   pinconfig             |   |   |-- uart3_pins
+ pinconfig   176  [   ]   pinconfig             |   |   |-- uart4_pins
+ pinconfig   177  [   ]   pinconfig             |   |   |-- uart5_pins
+ pinconfig   178  [   ]   pinconfig             |   |   |-- bt_pins
+ pinconfig   179  [ + ]   pinconfig             |   |   |-- uart0_pins
+ pinconfig   180  [   ]   pinconfig             |   |   |-- uart1_pins
+ pinconfig   181  [   ]   pinconfig             |   |   |-- uart1_bt_pins
+ pinconfig   182  [   ]   pinconfig             |   |   |-- audio_pins
+ gpio          0  [   ]   gpio_bcm2835          |   |   `-- gpio_bcm2835
+ serial        0  [ + ]   serial_pl01x          |   |-- serial@7e201000
+ simple_bus    1  [   ]   simple_bus            |   |-- avs-monitor@7d5d2000
+ rng           0  [ + ]   iproc_rng200-rng      |   |-- rng@7e104000
+ simple_bus    2  [   ]   simple_bus            |   |-- firmware
+ reset         0  [   ]   raspberrypi-reset     |   |   `-- reset
+ mmc           0  [ + ]   sdhci-bcm2835         |   |-- mmcnr@7e300000
+ blk           0  [   ]   mmc_blk               |   |   |-- mmcnr@7e300000.blk
+ bootdev       0  [ + ]   mmc_bootdev           |   |   `-- mmcnr@7e300000.bootdev
+ video         0  [   ]   bcm2835_video         |   |-- fb
+ simple_bus    3  [   ]   simple_bus            |   `-- nvmem
+ simple_bus    4  [   ]   simple_bus            |-- clocks
+ simple_bus    5  [ + ]   simple_bus            |-- emmc2bus
+ mmc           1  [ + ]   sdhci-bcm2835         |   `-- mmc@7e340000
+ blk           1  [ + ]   mmc_blk               |       |-- mmc@7e340000.blk
+ partition     0  [ + ]   blk_partition         |       |   |-- mmc@7e340000.blk:1
+ partition     1  [ + ]   blk_partition         |       |   `-- mmc@7e340000.blk:2
+ bootdev       1  [ + ]   mmc_bootdev           |       `-- mmc@7e340000.bootdev
+ simple_bus    6  [ + ]   simple_bus            |-- scb
+ pci           0  [   ]   pcie_brcm             |   |-- pcie@7d500000
+ ethernet      0  [ + ]   eth_bcmgenet          |   `-- ethernet@7d580000
+ bootdev       2  [   ]   eth_bootdev           |       `-- ethernet@7d580000.bootdev
+ simple_bus    7  [   ]   simple_bus            |-- v3dbus
+ bootstd       0  [ + ]   bootstd_drv           `-- bootstd
+ bootmeth      0  [ + ]   bootmeth_extlinux         |-- extlinux
+ bootmeth      1  [ + ]   bootmeth_script           |-- script
+ bootmeth      2  [ + ]   bootmeth_efi_mgr          |-- efi_mgr
+ bootmeth      3  [ + ]   bootmeth_efi              |-- efi
+ bootmeth      4  [ + ]   bootmeth_pxe              `-- pxe
+U-Boot>
+
+=== Corrected MMC and DTB checks ===
+U-Boot> mmc dev 0
+switch to partitions #0, OK
+mmc0 is current device
+U-Boot> mmc rescan
+U-Boot> mmc info
+Device: mmc@7e340000
+Manufacturer ID: 1b
+OEM: 534d
+Name: 00000
+Bus Speed: 50000000
+Mode: SD High Speed (50MHz)
+Rd Block Len: 512
+SD version 3.0
+High Capacity: Yes
+Capacity: 59.6 GiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+U-Boot> mmc part
+
+Partition Map for mmc device 0  --   Partition Type: DOS
+
+Part    Start Sector    Num Sectors     UUID            Type
+  1     2048            1048576         34ec5d80-01     0c Boot
+  2     1050624         7337984         34ec5d80-02     83
+U-Boot> fatinfo mmc 0:1
+Interface:  mmc
+  Device 0: Vendor: Man 00001b Snr [CARD SERIAL REDACTED] Rev: 12.1 Prod: 00000
+            Type: Removable Hard Disk
+            Capacity: 61056.0 MB = 59.6 GB (125042688 x 512)
+Filesystem: FAT32 "BOOT       "
+U-Boot> fatls mmc 0:1
+  2235008   start4.elf
+            overlays/
+ 29182464   Image
+    56431   bcm2711-rpi-4-b.dtb
+     5366   fixup4.dat
+   634376   u-boot.bin
+      247   config.txt
+            System Volume Information/
+
+6 file(s), 2 dir(s)
+
+U-Boot> fatls mmc 0:1 /ovelays
+U-Boot> ext4ls mmc 0:2 /
+<DIR>       4096 .
+<DIR>       4096 ..
+<DIR>      16384 lost+found
+<SYM>          7 bin
+<SYM>          7 lib
+<SYM>          8 sbin
+<DIR>       4096 boot
+<DIR>       4096 dev
+<DIR>       4096 etc
+<DIR>       4096 home
+<DIR>       4096 media
+<DIR>       4096 mnt
+<DIR>       4096 opt
+<DIR>       4096 proc
+<DIR>       4096 root
+<DIR>       4096 run
+<DIR>       4096 srv
+<DIR>       4096 sys
+<DIR>       4096 tmp
+<DIR>       4096 usr
+<DIR>       4096 var
+U-Boot> ext4ls mmc 0:2 /etc
+<DIR>       4096 .
+<DIR>       4096 ..
+<SYM>         33 localtime
+<SYM>         19 mtab
+<SYM>         21 os-release
+<SYM>         39 resolv.conf
+<SYM>         13 rmt
+<SYM>         16 vconsole.conf
+<DIR>       4096 alternatives
+<DIR>       4096 apt
+<DIR>       4096 binfmt.d
+<DIR>       4096 ca-certificates
+<DIR>       4096 credstore.encrypted
+<DIR>       4096 credstore
+<DIR>       4096 cron.d
+<DIR>       4096 cron.daily
+<DIR>       4096 dbus-1
+<DIR>       4096 default
+<DIR>       4096 depmod.d
+<DIR>       4096 dpkg
+<DIR>       4096 gss
+<DIR>       4096 init.d
+<DIR>       4096 kernel
+<DIR>       4096 ld.so.conf.d
+<DIR>       4096 logrotate.d
+<DIR>       4096 modprobe.d
+<DIR>       4096 modules-load.d
+<DIR>       4096 network
+<DIR>       4096 opt
+<DIR>       4096 pam.d
+<DIR>       4096 profile.d
+<DIR>       4096 rc0.d
+<DIR>       4096 rc1.d
+<DIR>       4096 rc2.d
+<DIR>       4096 rc3.d
+<DIR>       4096 rc4.d
+<DIR>       4096 rc5.d
+<DIR>       4096 rc6.d
+<DIR>       4096 rcS.d
+<DIR>       4096 security
+<DIR>       4096 selinux
+<DIR>       4096 skel
+<DIR>       4096 ssh
+<DIR>       4096 ssl
+<DIR>       4096 sysctl.d
+<DIR>       4096 systemd
+<DIR>       4096 terminfo
+<DIR>       4096 tmpfiles.d
+<DIR>       4096 udev
+<DIR>       4096 update-motd.d
+<DIR>       4096 xdg
+            1997 bash.bashrc
+               0 .pwd.lock
+               5 debian_version
+            2967 debconf.conf
+             920 .resolv.conf.systemd-resolved.bak
+             367 bindresvport.blacklist
+            6349 ca-certificates.conf
+             191 libaudit.conf
+             685 e2scrub.conf
+               0 environment
+             239 fstab
+            2584 gai.conf
+             583 group
+             560 group-
+             495 gshadow
+             474 gshadow-
+               9 host.conf
+              11 hostname
+             127 hosts
+              27 issue
+              20 issue.net
+            5883 ld.so.cache
+              34 ld.so.conf
+             494 nsswitch.conf
+              13 locale.conf
+            5939 login.defs
+               0 machine-id
+             813 mke2fs.conf
+             212 modules
+             286 motd
+           11763 nanorc
+             767 netconfig
+             681 xattr.conf
+             552 pam.conf
+            1046 passwd
+             983 passwd-
+             828 profile
+             636 shadow
+             604 shadow-
+             118 shells
+               0 subgid
+               0 subuid
+              14 timezone
+U-Boot> ext4ls mmc 0<INTERRUPT>
+U-Boot> ext4ls mmc 0:2 /lib/modules
+<DIR>       4096 .
+<DIR>       4096 ..
+<DIR>       4096 6.18.68-v8-javier-mainar
+U-Boot> part uuid mmc 0:2 rootuuid
+U-Boot> printenv rootuuid
+rootuuid=34ec5d80-02
+U-Boot> printenv kernel_addr_r
+kernel_addr_r=0x00080000
+U-Boot> printenv fdt_addr_r
+fdt_addr_r=0x02600000
+U-Boot> printenv fdt_addr
+fdt_addr=2eff1e00
+U-Boot> printenv fdtcoladdr
+## Error: "fdtcoladdr" not defined
+U-Boot> printenv rae
+## Error: "rae" not defined
+U-Boot> printenv fdt_high
+fdt_high=ffffffffffffffff
+U-Boot> fdt addr ${fdt_addr}
+Working FDT set to 2eff1e00
+U-Boot> fdt header
+magic:                  0xd00dfeed
+totalsize:              0xe127 (57639)
+off_dt_struct:          0x48
+off_dt_strings:         0xcccc
+off_mem_rsvmap:         0x28
+version:                17
+last_comp_version:      16
+boot_cpuid_phys:        0x0
+size_dt_strings:        0x145b
+size_dt_struct:         0xcc84
+number mem_rsv:         0x1
+
+U-Boot> fdt print / model
+model = "Raspberry Pi 4 Model B Rev 1.2"
+U-Boot> fdt print / compatible
+compatible = "raspberrypi,4-model-b", "brcm,bcm2711"
+U-Boot> fdt print /chosen
+chosen {
+        user-warnings = [46 61 69 6c 65 64 20 74 6f 20 6f 70 65 6e 20 63 6f 6d 6d 61 6e 64 20 6c 69 6e 65 20 66 69 6c 65 20 27 63 6d 64 6c 69 6e 65 2e 74 78 74 27 0a];
+        rng-seed = [REDACTED]
+        kaslr-seed = [REDACTED]
+        rpi-min-boot-ver = <0x00000000>;
+        rpi-sdram-size-gbit = <0x00000010>;
+        os_prefix = [00];
+        overlay_prefix = "overlays/";
+        rpi-boardrev-ext = <0x00000000>;
+        rpi-serial64 = [REDACTED]
+        log = <0x3ff80000 0x0007ffe0>;
+        stdout-path = "serial0:115200n8";
+        bootargs = "coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 bcm2708_fb.fbwidth=0 bcm2708_fb.fbheight=0 bcm2708_fb.fbswap=1 smsc95xx.macaddr=[MAC REDACTED] vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait";
+        phandle = <0x00000054>;
+        bootloader {
+                boot-mode = <0x00000001>;
+                version = "c2f8c388c4ee37ad709ace403467d163e8dd91ce";
+                capabilities = <0x0000001f>;
+                update-timestamp = <0x60ebe108>;
+                build-timestamp = <0x608adaad>;
+                tryboot = <0x00000000>;
+                rsts = <0x00001000>;
+                partition = <0x00000000>;
+        };
+};
+U-Boot> fdt print /aliases
+aliases {
+        serial0 = "/soc/serial@7e201000";
+        serial1 = "/soc/serial@7e215040";
+        emmc2bus = "/emmc2bus";
+        ethernet0 = "/scb/ethernet@7d580000";
+        pcie0 = "/scb/pcie@7d500000";
+        blconfig = "/reserved-memory/nvram@0";
+        blpubkey = "/reserved-memory/nvram@1";
+        bluetooth = "/soc/serial@7e201000/bluetooth";
+        aux = "/soc/aux@7e215000";
+        sound = "/soc/sound";
+        soc = "/soc";
+        dma = "/soc/dma-controller@7e007000";
+        watchdog = "/soc/watchdog@7e100000";
+        random = "/soc/rng@7e104000";
+        mailbox = "/soc/mailbox@7e00b880";
+        gpio = "/soc/gpio@7e200000";
+        uart0 = "/soc/serial@7e201000";
+        uart1 = "/soc/serial@7e215040";
+        sdhost = "/soc/mmc@7e202000";
+        mmc = "/soc/mmc@7e300000";
+        mmc1 = "/soc/mmcnr@7e300000";
+        mmc0 = "/emmc2bus/mmc@7e340000";
+        i2s = "/soc/i2s@7e203000";
+        i2c0 = "/soc/i2c0mux/i2c@0";
+        i2c1 = "/soc/i2c@7e804000";
+        i2c10 = "/soc/i2c0mux/i2c@1";
+        i2c = "/soc/i2c@7e804000";
+        spi0 = "/soc/spi@7e204000";
+        spi1 = "/soc/spi@7e215080";
+        spi2 = "/soc/spi@7e2150c0";
+        usb = "/soc/usb@7e980000";
+        leds = "/leds";
+        fb = "/soc/fb";
+        thermal = "/soc/avs-monitor@7d5d2000/thermal";
+        axiperf = "/soc/axiperf";
+        uart2 = "/soc/serial@7e201400";
+        uart3 = "/soc/serial@7e201600";
+        uart4 = "/soc/serial@7e201800";
+        uart5 = "/soc/serial@7e201a00";
+        serial2 = "/soc/serial@7e201400";
+        serial3 = "/soc/serial@7e201600";
+        serial4 = "/soc/serial@7e201800";
+        serial5 = "/soc/serial@7e201a00";
+        mmc2 = "/soc/mmc@7e202000";
+        i2c3 = "/soc/i2c@7e205600";
+        i2c4 = "/soc/i2c@7e205800";
+        i2c5 = "/soc/i2c@7e205a00";
+        i2c6 = "/soc/i2c@7e205c00";
+        i2c20 = "/soc/i2c@7ef04500";
+        i2c21 = "/soc/i2c@7ef09500";
+        spi3 = "/soc/spi@7e204600";
+        spi4 = "/soc/spi@7e204800";
+        spi5 = "/soc/spi@7e204a00";
+        spi6 = "/soc/spi@7e204c00";
+        phandle = <0x0000004f>;
+};
+U-Boot> fdt print /soc/serial@7e201000 status
+status = "okay"
+U-Boot> fdt print /soc/serial@7e215040 status
+status = "disabled"
+U-Boot> fdt print /soc/serial@7e201000/bluetooth status
+status = "disabled"
+U-Boot> fatload mmc 0:1 ${kernel_addr_r} Image
+29182464 bytes read in 1241 ms (22.4 MiB/s)
+U-Boot> md.b ${kernel_addr_r} 40
+00080000: 4d 5a 40 fa 19 40 4f 14 00 00 00 00 00 00 00 00  MZ@..@O.........
+00080010: 00 00 c7 01 00 00 00 00 0a 00 00 00 00 00 00 00  ................
+00080020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00080030: 00 00 00 00 00 00 00 00 41 52 4d 64 40 00 00 00  ........ARMd@...
+U-Boot> crc32 ${kernel_addr_r} ${kernel_size}
+crc32 - checksum calculation
+
+Usage:
+crc32 address count [addr]
+    - compute CRC32 checksum [save at addr]
+U-Boot> fatload mmc 0:1 ${fdt_addr_r} bcm2711-rpi-4-b.dtb
+56431 bytes read in 19 ms (2.8 MiB/s)
+U-Boot> setenv loaded_dtb_size ${filesize}
+U-Boot> crc32 ${fdt_addr_r} ${loaded_dtb_size}
+CRC32 for 02600000 ... 0260dc6e ==> 8561ce0c
+U-Boot> fdt addr ${fdt_addr_r}
+Working FDT set to 2600000
+U-Boot> fdt header
+magic:                  0xd00dfeed
+totalsize:              0xdc6f (56431)
+off_dt_struct:          0x48
+off_dt_strings:         0xc934
+off_mem_rsvmap:         0x28
+version:                17
+last_comp_version:      16
+boot_cpuid_phys:        0x0
+size_dt_strings:        0x133b
+size_dt_struct:         0xc8ec
+number mem_rsv:         0x1
+
+U-Boot> fdt print / model
+model = "Raspberry Pi 4 Model B"
+U-Boot> fdt print /aliases serial0
+serial0 = "/soc/serial@7e215040"
+U-Boot> fdt addr ${fdt_addr}
+Working FDT set to 2eff1e00
+U-Boot> fdt print /aliases serial0
+serial0 = "/soc/serial@7e201000"
+U-Boot> fdt print /chosen
+chosen {
+        user-warnings = [46 61 69 6c 65 64 20 74 6f 20 6f 70 65 6e 20 63 6f 6d 6d 61 6e 64 20 6c 69 6e 65 20 66 69 6c 65 20 27 63 6d 64 6c 69 6e 65 2e 74 78 74 27 0a];
+        rng-seed = [REDACTED]
+        kaslr-seed = [REDACTED]
+        rpi-min-boot-ver = <0x00000000>;
+        rpi-sdram-size-gbit = <0x00000010>;
+        os_prefix = [00];
+        overlay_prefix = "overlays/";
+        rpi-boardrev-ext = <0x00000000>;
+        rpi-serial64 = [REDACTED]
+        log = <0x3ff80000 0x0007ffe0>;
+        stdout-path = "serial0:115200n8";
+        bootargs = "coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 bcm2708_fb.fbwidth=0 bcm2708_fb.fbheight=0 bcm2708_fb.fbswap=1 smsc95xx.macaddr=[MAC REDACTED] vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait";
+        phandle = <0x00000054>;
+        bootloader {
+                boot-mode = <0x00000001>;
+                version = "c2f8c388c4ee37ad709ace403467d163e8dd91ce";
+                capabilities = <0x0000001f>;
+                update-timestamp = <0x60ebe108>;
+                build-timestamp = <0x608adaad>;
+                tryboot = <0x00000000>;
+                rsts = <0x00001000>;
+                partition = <0x00000000>;
+        };
+};
+U-Boot>

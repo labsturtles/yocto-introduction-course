@@ -1,0 +1,2 @@
+Module 03 serial evidence
+These are reconstructed transcripts of actual supplied terminal output, not raw serial recordings. The final boot log starts at BOOTP and ends at the Linux shell. Earlier U-Boot banner is missing. Benchmark logs contain post-login results only. MAC addresses, selected hardware IDs, public IPv6 addresses and random seeds are redacted; boot IDs are retained for experiment correlation. Review before public distribution.

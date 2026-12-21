@@ -1,0 +1,14 @@
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @4.733s
+└─systemd-logind.service @4.549s +147ms
+  └─basic.target @4.482s
+    └─sockets.target @4.470s
+      └─systemd-hostnamed.socket @4.459s
+        └─sysinit.target @4.352s
+          └─systemd-tmpfiles-setup.service @4.235s +98ms
+            └─local-fs.target @4.204s
+              └─boot.mount @4.148s +43ms
+                └─systemd-fsck@dev-disk-by\x2dlabel-BOOT.service @3.567s +382ms
+                  └─dev-disk-by\x2dlabel-BOOT.device @3.545s

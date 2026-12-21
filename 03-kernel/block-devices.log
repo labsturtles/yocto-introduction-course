@@ -1,0 +1,4 @@
+NAME         SIZE FSTYPE LABEL  UUID                                 PARTUUID                             MOUNTPOINTS
+mmcblk0     59.6G                                                                                         
+├─mmcblk0p1  512M vfat   BOOT   6740-FD6D                            34ec5d80-01                          /boot
+└─mmcblk0p2  3.5G ext4   ROOTFS 42e1f864-a87a-4d1e-bc31-42fbff0abe7d 34ec5d80-02                          /

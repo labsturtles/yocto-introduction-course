@@ -1,0 +1,14 @@
+# Module 03 - The Linux Kernel
+# Raspberry Pi 4 Model B
+
+arm_64bit=1
+enable_uart=1
+
+# Custom U-Boot bootloader
+kernel=u-boot.bin
+
+# Linux Device Tree
+device_tree=bcm2711-rpi-4-b.dtb
+
+# Disable Bluetooth and restore PL011 UART
+dtoverlay=disable-bt

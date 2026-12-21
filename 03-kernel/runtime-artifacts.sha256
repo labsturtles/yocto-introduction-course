@@ -1,0 +1,4 @@
+9b591e78b2157c69868767281c09a6eeaff78b31e181f978896a308ae162b66c  /boot/Image
+15f4f6e50e261ffc3b1e4832e1f40493053948a567bae3169ee87174cf0c50e8  /boot/u-boot.bin
+9b572c00662cd3acab6a2b1ae5187bfb30faa78c3d3f0ded17e6910a5541d8fb  /boot/bcm2711-rpi-4-b.dtb
+ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02  /boot/overlays/disable-bt.dtbo

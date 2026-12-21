@@ -1,0 +1,31 @@
+Module 03 - The Linux Kernel
+Runtime Evidence Verification
+
+=== HOST VERIFICATION DATE ===
+2026-12-21T20:49:28+01:00
+
+=== KERNEL RELEASE ===
+Linux rpi4-yocto 6.18.68-v8-javier-mainar #1 SMP PREEMPT Mon Dec 21 17:23:44 CET 2026 aarch64 GNU/Linux
+
+=== KERNEL BUILD INFORMATION ===
+Linux version 6.18.68-v8-javier-mainar (wion@wion-udv) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Mon Dec 21 17:23:44 CET 2026
+
+=== KERNEL COMMAND LINE ===
+console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+
+=== KERNEL CONFIGURATION SHA256 ===
+fbb2de262ae443f791c39921bae9487b8503dc23123999b14f112c91a9793f0c  kernel.config
+fbb2de262ae443f791c39921bae9487b8503dc23123999b14f112c91a9793f0c  running-kernel.config
+
+=== KERNEL CONFIGURATION COMPARISON ===
+KERNEL_CONFIG_COMPARISON=PASS
+
+=== RUNTIME BOOT ARTIFACTS ===
+Image: OK
+u-boot.bin: OK
+bcm2711-rpi-4-b.dtb: OK
+overlays/disable-bt.dtbo: OK
+
+=== FINAL BOOT TIME ===
+Startup finished in 2.745s (kernel) + 4.747s (userspace) = 7.493s 
+multi-user.target reached after 4.733s in userspace.

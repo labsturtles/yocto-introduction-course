@@ -1,0 +1,41 @@
+Module 03 - The Linux Kernel
+Compiled from user-provided terminal excerpts; not an original continuous MobaXterm capture.
+Editorial headings and privacy redactions are marked. Missing output is not reconstructed.
+
+Full boot streams for individual benchmark runs were not supplied.
+
+=== Test 1: post-login benchmark output (transcribed from chat) ===
+6.18.68-v8-javier-mainar
+console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+115200
+1c4f6cfc-a22d-4e72-aacc-08e4f3381674
+Startup finished in 2.703s (kernel) + 5.135s (userspace) = 7.839s
+multi-user.target reached after 5.119s in userspace.
+running
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+=== Test 2: post-login benchmark output (transcribed from chat) ===
+6.18.68-v8-javier-mainar
+console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+115200
+e56ee134-10cc-4be8-8ad1-01bf4de9924d
+Startup finished in 2.693s (kernel) + 4.507s (userspace) = 7.201s
+multi-user.target reached after 4.493s in userspace.
+running
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+=== Test 3: post-login benchmark output (transcribed from chat) ===
+6.18.68-v8-javier-mainar
+console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+115200
+f1fc52df-8ef1-4308-ade6-aa28cc92e569
+Startup finished in 2.783s (kernel) + 4.432s (userspace) = 7.216s
+multi-user.target reached after 4.419s in userspace.
+running
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.

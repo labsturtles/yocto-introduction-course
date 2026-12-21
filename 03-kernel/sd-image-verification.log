@@ -1,0 +1,35 @@
+=== MODULE 03 - SD CARD IMAGE ===
+=== IMAGE CREATION DATE ===
+2026-12-21T18:50:04+01:00
+=== IMAGE SIZE ===
+/home/wion/Yocto/images/linux-rpi4b.img 4294967296 bytes
+=== PARTITION TABLE ===
+Disk /home/wion/Yocto/images/linux-rpi4b.img: 4 GiB, 4294967296 bytes, 8388608 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x34ec5d80
+
+Device                                   Boot   Start     End Sectors  Size Id Type
+/home/wion/Yocto/images/linux-rpi4b.img1 *       2048 1050623 1048576  512M  c W95 FAT32 (LBA)
+/home/wion/Yocto/images/linux-rpi4b.img2      1050624 8388607 7337984  3.5G 83 Linux
+=== FILESYSTEM INFORMATION ===
+/dev/loop1p1: LABEL_FATBOOT="BOOT" LABEL="BOOT" UUID="6740-FD6D" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="34ec5d80-01"
+/dev/loop1p2: LABEL="ROOTFS" UUID="42e1f864-a87a-4d1e-bc31-42fbff0abe7d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="34ec5d80-02"
+=== PARTUUID ROOTFS ===
+34ec5d80-02
+=== PARTITION USAGE ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop1p1    511M   31M  481M   6% /home/wion/Yocto/mnt/boot
+/dev/loop1p2    3.4G  348M  2.9G  11% /home/wion/Yocto/mnt/rootfs
+=== BOOT FILE VERIFICATION ===
+Image: OK
+bcm2711-rpi-4-b.dtb: OK
+u-boot.bin: OK
+start4.elf: OK
+fixup4.dat: OK
+config.txt: OK
+overlays/disable-bt.dtbo: OK
+=== ROOTFS MODULE COUNT ===
+1938

@@ -1,0 +1,455 @@
+Module 03 - The Linux Kernel
+Compiled from user-provided terminal excerpts; not an original continuous MobaXterm capture.
+Editorial headings and privacy redactions are marked. Missing output is not reconstructed.
+
+root@rpi4-yocto:~#
+root@rpi4-yocto:~# echo "=== BOARD MODEL ==="
+tr -d '\0' < /proc/device-tree/model
+echo
+
+echo "=== CPU INFORMATION ==="
+lscpu
+
+echo "=== CPU CORES ==="
+nproc
+
+echo "=== MEMORY INFORMATION ==="
+free -h
+
+echo "=== SYSTEM UPTIME ==="
+uptime
+
+echo "=== SYSTEMD VERSION ==="
+/usr/lib/systemd/systemd --version
+=== BOARD MODEL ===
+Raspberry Pi 4 Model B Rev 1.2
+=== CPU INFORMATION ===
+Architecture:                aarch64
+  CPU op-mode(s):            32-bit, 64-bit
+  Byte Order:                Little Endian
+CPU(s):                      4
+  On-line CPU(s) list:       0-3
+Vendor ID:                   ARM
+  Model name:                Cortex-A72
+    Model:                   3
+    Thread(s) per core:      1
+    Core(s) per cluster:     4
+    Socket(s):               -
+    Cluster(s):              1
+    Stepping:                r0p3
+    Frequency boost:         disabled
+    CPU(s) scaling MHz:      60%
+    CPU max MHz:             1500.0000
+    CPU min MHz:             600.0000
+    BogoMIPS:                108.00
+    Flags:                   fp asimd evtstrm crc32 cpuid
+Caches (sum of all):
+  L1d:                       128 KiB (4 instances)
+  L1i:                       192 KiB (4 instances)
+  L2:                        1 MiB (1 instance)
+NUMA:
+  NUMA node(s):              1
+  NUMA node0 CPU(s):         0-3
+Vulnerabilities:
+  Gather data sampling:      Not affected
+  Ghostwrite:                Not affected
+  Indirect target selection: Not affected
+  Itlb multihit:             Not affected
+  L1tf:                      Not affected
+  Mds:                       Not affected
+  Meltdown:                  Not affected
+  Mmio stale data:           Not affected
+  Old microcode:             Not affected
+  Reg file data sampling:    Not affected
+  Retbleed:                  Not affected
+  Spec rstack overflow:      Not affected
+  Spec store bypass:         Vulnerable
+  Spectre v1:                Mitigation; __user pointer sanitization
+  Spectre v2:                Vulnerable
+  Srbds:                     Not affected
+  Tsa:                       Not affected
+  Tsx async abort:           Not affected
+  Vmscape:                   Not affected
+=== CPU CORES ===
+4
+=== MEMORY INFORMATION ===
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi        78Mi       1.7Gi       536Ki        63Mi       1.7Gi
+Swap:             0B          0B          0B
+=== SYSTEM UPTIME ===
+ 21:41:12 up 3 min,  0 users,  load average: 0.01, 0.02, 0.00
+=== SYSTEMD VERSION ===
+systemd 257 (257.13-1~deb13u1)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE
+root@rpi4-yocto:~# echo "=== LOADED KERNEL MODULES ==="
+lsmod
+
+echo "=== INSTALLED MODULE COUNT ==="
+find "/lib/modules/$(uname -r)/kernel" \
+    -type f -name '*.ko.xz' | wc -l
+
+echo "=== MODULE DEPENDENCY FILES ==="
+ls -lh "/lib/modules/$(uname -r)"/modules.dep*
+
+echo "=== MODULE VERMAGIC ==="
+modinfo -F vermagic configs
+=== LOADED KERNEL MODULES ===
+Module                  Size  Used by
+brcmfmac              376832  0
+bcm2835_codec          49152  0
+bcm2835_v4l2           45056  0
+bcm2835_isp            28672  0
+snd_bcm2835            24576  0
+brcmutil               24576  1 brcmfmac
+rpi_hevc_dec           57344  0
+snd_pcm               163840  1 snd_bcm2835
+bcm2835_mmal_vchiq     36864  3 bcm2835_codec,bcm2835_v4l2,bcm2835_isp
+vc_sm_cma              28672  2 bcm2835_mmal_vchiq,bcm2835_isp
+v4l2_mem2mem           45056  2 bcm2835_codec,rpi_hevc_dec
+videobuf2_vmalloc      12288  1 bcm2835_v4l2
+videobuf2_dma_contig    20480  3 bcm2835_codec,rpi_hevc_dec,bcm2835_isp
+snd_timer              45056  1 snd_pcm
+videobuf2_memops       12288  2 videobuf2_vmalloc,videobuf2_dma_contig
+videobuf2_v4l2         32768  5 bcm2835_codec,rpi_hevc_dec,bcm2835_v4l2,v4l2_mem2mem,bcm2835_isp
+snd                   122880  3 snd_bcm2835,snd_timer,snd_pcm
+videodev              327680  6 bcm2835_codec,rpi_hevc_dec,videobuf2_v4l2,bcm2835_v4l2,v4l2_mem2mem,bcm2835_isp
+raspberrypi_hwmon      12288  0
+videobuf2_common       73728  9 bcm2835_codec,videobuf2_vmalloc,rpi_hevc_dec,videobuf2_dma_contig,videobuf2_v4l2,bcm2835_v4l2,v4l2_mem2mem,videobuf2_memops,bcm2835_isp
+raspberrypi_gpiomem    12288  0
+mc                     65536  7 videodev,bcm2835_codec,rpi_hevc_dec,videobuf2_v4l2,videobuf2_common,v4l2_mem2mem,bcm2835_isp
+nvmem_rmem             12288  0
+cfg80211             1093632  1 brcmfmac
+rfkill                 32768  2 cfg80211
+fuse                  196608  1
+drm                   729088  0
+drm_panel_orientation_quirks    32768  1 drm
+backlight              24576  1 drm
+nfnetlink              20480  1
+ipv6                  602112  28
+=== INSTALLED MODULE COUNT ===
+1938
+=== MODULE DEPENDENCY FILES ===
+-rw-r--r-- 1 root root 257K Dec 21  2026 /lib/modules/6.18.68-v8-javier-mainar/modules.dep
+-rw-r--r-- 1 root root 341K Dec 21  2026 /lib/modules/6.18.68-v8-javier-mainar/modules.dep.bin
+=== MODULE VERMAGIC ===
+6.18.68-v8-javier-mainar SMP preempt mod_unload modversions aarch64
+root@rpi4-yocto:~# echo "=== CONFIGS MODULE INFORMATION ==="
+modinfo configs
+
+echo "=== LOAD CONFIGS MODULE ==="
+modprobe configs
+
+echo "=== MODULE LOADED ==="
+lsmod | grep '^configs'
+
+echo "=== RUNNING KERNEL CONFIGURATION ==="
+zcat /proc/config.gz | grep -E '^CONFIG_LOCALVERSION=|^CONFIG_ARM64=|^CONFIG_MODULES='
+
+echo "=== RUNNING KERNEL CONFIG SHA256 ==="
+zcat /proc/config.gz | sha256sum
+
+echo "=== UNLOAD CONFIGS MODULE ==="
+modprobe -r configs
+
+echo "=== MODULE UNLOAD VERIFICATION ==="
+lsmod | grep '^configs' || echo "MODULE_UNLOAD=PASS"
+=== CONFIGS MODULE INFORMATION ===
+filename:       /lib/modules/6.18.68-v8-javier-mainar/kernel/kernel/configs.ko.xz
+description:    Echo the kernel .config file used to build the kernel
+author:         Randy Dunlap
+license:        GPL
+srcversion:     BCCA857F7228316D1F618E6
+depends:
+intree:         Y
+name:           configs
+vermagic:       6.18.68-v8-javier-mainar SMP preempt mod_unload modversions aarch64
+=== LOAD CONFIGS MODULE ===
+=== MODULE LOADED ===
+configs                69632  0
+=== RUNNING KERNEL CONFIGURATION ===
+CONFIG_LOCALVERSION="-v8-javier-mainar"
+CONFIG_ARM64=y
+CONFIG_MODULES=y
+=== RUNNING KERNEL CONFIG SHA256 ===
+fbb2de262ae443f791c39921bae9487b8503dc23123999b14f112c91a9793f0c  -
+=== UNLOAD CONFIGS MODULE ===
+=== MODULE UNLOAD VERIFICATION ===
+MODULE_UNLOAD=PASS
+root@rpi4-yocto:~# echo "=== FILESYSTEM USAGE ==="
+df -hT
+
+echo "=== BLOCK DEVICES ==="
+lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS
+
+echo "=== FILESYSTEM TABLE ==="
+cat /etc/fstab
+
+echo "=== KERNEL IMAGE SHA256 ==="
+sha256sum /boot/Image
+
+echo "=== U-BOOT SHA256 ==="
+sha256sum /boot/u-boot.bin
+
+echo "=== DEVICE TREE SHA256 ==="
+sha256sum /boot/bcm2711-rpi-4-b.dtb
+=== FILESYSTEM USAGE ===
+Filesystem     Type      Size  Used Avail Use% Mounted on
+/dev/root      ext4      3.4G  356M  2.9G  11% /
+devtmpfs       devtmpfs  888M     0  888M   0% /dev
+tmpfs          tmpfs     923M     0  923M   0% /dev/shm
+tmpfs          tmpfs     369M  536K  369M   1% /run
+tmpfs          tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs     923M     0  923M   0% /tmp
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+/dev/mmcblk0p1 vfat      511M   31M  481M   7% /boot
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyAMA0.service
+=== BLOCK DEVICES ===
+NAME         SIZE FSTYPE LABEL  UUID                                 PARTUUID                             MOUNTPOINTS
+mmcblk0     59.6G
+├─mmcblk0p1  512M vfat   BOOT   6740-FD6D                            34ec5d80-01                          /boot
+└─mmcblk0p2  3.5G ext4   ROOTFS 42e1f864-a87a-4d1e-bc31-42fbff0abe7d 34ec5d80-02                          /
+=== FILESYSTEM TABLE ===
+# Module 03 - The Linux Kernel
+# Raspberry Pi 4 Model B
+
+# <filesystem>  <mountpoint>  <type>  <options>  <dump>  <pass>
+LABEL=ROOTFS    /             ext4    defaults   0       1
+LABEL=BOOT      /boot         vfat    defaults   0       2
+=== KERNEL IMAGE SHA256 ===
+9b591e78b2157c69868767281c09a6eeaff78b31e181f978896a308ae162b66c  /boot/Image
+=== U-BOOT SHA256 ===
+15f4f6e50e261ffc3b1e4832e1f40493053948a567bae3169ee87174cf0c50e8  /boot/u-boot.bin
+=== DEVICE TREE SHA256 ===
+9b572c00662cd3acab6a2b1ae5187bfb30faa78c3d3f0ded17e6910a5541d8fb  /boot/bcm2711-rpi-4-b.dtb
+root@rpi4-yocto:~# [  230.687802] bcmgenet fd580000.ethernet end0: Link is Up - 1Gbps/Full - flow control rx/tx
+[  232.735638] bcmgenet fd580000.ethernet end0: Link is Down
+[  235.807821] bcmgenet fd580000.ethernet end0: Link is Up - 1Gbps/Full - flow control rx/tx
+
+root@rpi4-yocto:~# echo "=== NETWORK INTERFACES ==="
+ip -br link
+
+echo "=== IP ADDRESSES ==="
+ip -br address
+
+echo "=== ROUTING TABLE ==="
+ip route
+
+echo "=== NETWORKD STATUS ==="
+networkctl --no-pager list
+
+echo "=== DNS STATUS ==="
+resolvectl status
+
+echo "=== NETWORK SERVICES ==="
+systemctl is-active systemd-networkd
+systemctl is-active systemd-resolved
+
+echo "=== DNS RESOLUTION TEST ==="
+getent hosts deb.debian.org
+
+echo "=== INTERNET CONNECTIVITY TEST ==="
+ping -c 4 -W 2 deb.debian.org
+=== NETWORK INTERFACES ===
+lo               UNKNOWN        [MAC REDACTED] <LOOPBACK,UP,LOWER_UP>
+end0             UP             [MAC REDACTED] <BROADCAST,MULTICAST,UP,LOWER_UP>
+=== IP ADDRESSES ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+end0             UP             192.168.1.155/24 metric 1024 [IPv6 REDACTED] [IPv6 REDACTED]
+=== ROUTING TABLE ===
+default via 192.168.1.1 dev end0 proto dhcp src 192.168.1.155 metric 1024
+94.140.14.14 via 192.168.1.1 dev end0 proto dhcp src 192.168.1.155 metric 1024
+94.140.15.15 via 192.168.1.1 dev end0 proto dhcp src 192.168.1.155 metric 1024
+192.168.1.0/24 dev end0 proto kernel scope link src 192.168.1.155 metric 1024
+192.168.1.1 dev end0 proto dhcp scope link src 192.168.1.155 metric 1024
+=== NETWORKD STATUS ===
+IDX LINK TYPE     OPERATIONAL SETUP
+  1 lo   loopback carrier     unmanaged
+  2 end0 ether    routable    configured
+
+2 links listed.
+=== DNS STATUS ===
+Global
+         Protocols: +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (end0)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+       DNS Servers: 94.140.14.14 94.140.15.15 [IPv6 REDACTED] [IPv6 REDACTED] [IPv6 REDACTED]
+     Default Route: yes
+=== NETWORK SERVICES ===
+active
+active
+=== DNS RESOLUTION TEST ===
+2a04:4e42:1::644 debian.map.fastlydns.net deb.debian.org
+=== INTERNET CONNECTIVITY TEST ===
+PING deb.debian.org (2a04:4e42:1::644) 56 data bytes
+64 bytes from 2a04:4e42:1::644: icmp_seq=1 ttl=251 time=12.9 ms
+64 bytes from 2a04:4e42:1::644: icmp_seq=2 ttl=251 time=11.8 ms
+64 bytes from 2a04:4e42:1::644: icmp_seq=3 ttl=251 time=11.7 ms
+64 bytes from 2a04:4e42:1::644: icmp_seq=4 ttl=251 time=11.9 ms
+
+--- deb.debian.org ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 11.719/12.092/12.943/0.496 ms
+root@rpi4-yocto:~# echo "=== SYSTEM STATUS ==="
+systemctl is-system-running
+
+echo "=== FAILED SERVICES ==="
+systemctl --failed --no-pager
+
+echo "=== BOOT TIME ==="
+systemd-analyze time
+
+echo "=== SERVICE STARTUP TIMES ==="
+systemd-analyze blame --no-pager | head -n 20
+
+echo "=== BOOT CRITICAL CHAIN ==="
+systemd-analyze critical-chain --no-pager
+=== SYSTEM STATUS ===
+running
+=== FAILED SERVICES ===
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+=== BOOT TIME ===
+Startup finished in 2.703s (kernel) + 5.135s (userspace) = 7.839s
+multi-user.target reached after 5.119s in userspace.
+=== SERVICE STARTUP TIMES ===
+2.249s dev-mmcblk0p2.device
+ 536ms dev-mqueue.mount
+ 529ms run-lock.mount
+ 507ms sys-kernel-debug.mount
+ 498ms sys-kernel-tracing.mount
+ 488ms tmp.mount
+ 487ms kmod-static-nodes.service
+ 482ms modprobe@configfs.service
+ 478ms modprobe@drm.service
+ 456ms modprobe@efi_pstore.service
+ 440ms modprobe@fuse.service
+ 377ms ldconfig.service
+ 365ms systemd-modules-load.service
+ 364ms systemd-resolved.service
+ 354ms systemd-network-generator.service
+ 350ms systemd-remount-fs.service
+ 349ms systemd-networkd.service
+ 340ms systemd-fsck@dev-disk-by\x2dlabel-BOOT.service
+ 292ms systemd-udev-load-credentials.service
+ 285ms systemd-udev-trigger.service
+=== BOOT CRITICAL CHAIN ===
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @5.119s
+└─systemd-logind.service @4.920s +156ms
+  └─basic.target @4.880s
+    └─sockets.target @4.868s
+      └─systemd-hostnamed.socket @4.844s
+        └─sysinit.target @4.733s
+          └─systemd-update-done.service @4.652s +66ms
+            └─ldconfig.service @4.260s +377ms
+              └─systemd-tmpfiles-setup.service @4.138s +101ms
+                └─local-fs.target @4.093s
+                  └─boot.mount @4.026s +57ms
+                    └─systemd-fsck@dev-disk-by\x2dlabel-BOOT.service @3.468s +340ms
+                      └─dev-disk-by\x2dlabel-BOOT.device @3.452s
+root@rpi4-yocto:~# echo "=== ACTIVE CONSOLE ==="
+cat /sys/class/tty/console/active
+
+echo "=== SERIAL0 ALIAS ==="
+tr -d '\0' < /proc/device-tree/aliases/serial0
+echo
+
+echo "=== PL011 STATUS ==="
+tr -d '\0' < /proc/device-tree/soc/serial@7e201000/status
+echo
+
+echo "=== MINI UART STATUS ==="
+tr -d '\0' < /proc/device-tree/soc/serial@7e215040/status
+echo
+
+echo "=== BLUETOOTH STATUS ==="
+tr -d '\0' < /proc/device-tree/soc/serial@7e201000/bluetooth/status
+echo
+
+echo "=== SERIAL GETTY STATUS ==="
+systemctl status serial-getty@ttyAMA0.service --no-pager
+
+echo "=== UART KERNEL MESSAGES ==="
+dmesg | grep -Ei 'ttyAMA|pl011|console'
+=== ACTIVE CONSOLE ===
+ttyAMA0
+=== SERIAL0 ALIAS ===
+/soc/serial@7e201000
+=== PL011 STATUS ===
+okay
+=== MINI UART STATUS ===
+disabled
+=== BLUETOOTH STATUS ===
+disabled
+=== SERIAL GETTY STATUS ===
+● serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0
+     Loaded: loaded (/usr/lib/systemd/system/serial-getty@.service; enabled-runtime; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 21:38:09 CEST; 4min 41s ago
+ Invocation: dfab85a565e84c6d8651ae41b5679c01
+       Docs: man:agetty(8)
+             man:systemd-getty-generator(8)
+             https://0pointer.de/blog/projects/serial-console.html
+   Main PID: 261 (login)
+      Tasks: 3 (limit: 2164)
+     Memory: 41.9M (peak: 42.1M)
+        CPU: 1.944s
+     CGroup: /system.slice/system-serial\x2dgetty.slice/serial-getty@ttyAMA0.service
+             ├─261 "login -- root"
+             ├─284 -bash
+             └─354 systemctl status serial-getty@ttyAMA0.service --no-pager
+
+Apr 13 21:38:09 rpi4-yocto systemd[1]: Started serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+Apr 13 21:39:37 rpi4-yocto login[261]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+Apr 13 21:39:37 rpi4-yocto login[261]: ROOT LOGIN ON ttyAMA0
+=== UART KERNEL MESSAGES ===
+[    0.000000] Kernel command line: console=ttyAMA0,115200 root=PARTUUID=34ec5d80-02 rootfstype=ext4 rootwait rw loglevel=7
+[    0.000392] Console: colour dummy device 80x25
+[    0.033775] Serial: AMBA PL011 UART driver
+[    2.247136] uart-pl011 fe201000.serial: there is not valid maps for state default
+[    2.247595] uart-pl011 fe201000.serial: cts_event_workaround enabled
+[    2.248005] fe201000.serial: ttyAMA0 at MMIO 0xfe201000 (irq = 36, base_baud = 0) is a PL011 rev3
+[    2.248242] printk: console [ttyAMA0] enabled
+[    4.043728] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    4.139557] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+root@rpi4-yocto:~# echo "=== KERNEL ERRORS ==="
+dmesg --level=emerg,alert,crit,err
+
+echo "=== KERNEL WARNINGS ==="
+dmesg --level=warn
+
+echo "=== SYSTEMD BOOT ERRORS ==="
+journalctl -b -p err --no-pager
+=== KERNEL ERRORS ===
+[    1.947515] brcm-pcie fd500000.pcie: link down
+[    1.950479] bcm2708_fb soc:fb: Unable to determine number of FBs. Disabling driver.
+[    1.950488] bcm2708_fb soc:fb: probe with driver bcm2708_fb failed with error -2
+[    7.559548] brcmfmac: brcmf_sdio_htclk: HT Avail timeout (1000000): clkctl 0x50
+=== KERNEL WARNINGS ===
+[    1.605122] pci_bus 0000:01: supply vpcie3v3 not found, using dummy regulator
+[    1.605271] pci_bus 0000:01: supply vpcie3v3aux not found, using dummy regulator
+[    1.605321] pci_bus 0000:01: supply vpcie12v not found, using dummy regulator
+[    2.249437] check access for rdinit=/init failed: -2, ignoring
+[    6.224893] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    6.385908] vc_sm_cma: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.417959] bcm2835_mmal_vchiq: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.459287] snd_bcm2835: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.465491] bcm2835_isp: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.490584] bcm2835_v4l2: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.493017] bcm2835_codec: module is from the staging directory, the quality is unknown, you have been warned.
+[    6.551504] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.bin failed with error -2
+[    6.551533] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.bin failed with error -2
+=== SYSTEMD BOOT ERRORS ===
+Apr 13 21:38:07 rpi4-yocto kernel: brcm-pcie fd500000.pcie: link down
+Apr 13 21:38:07 rpi4-yocto kernel: bcm2708_fb soc:fb: Unable to determine number of FBs. Disabling driver.
+Apr 13 21:38:07 rpi4-yocto kernel: bcm2708_fb soc:fb: probe with driver bcm2708_fb failed with error -2
+Apr 13 21:38:09 rpi4-yocto kernel: brcmfmac: brcmf_sdio_htclk: HT Avail timeout (1000000): clkctl 0x50
+root@rpi4-yocto:~#

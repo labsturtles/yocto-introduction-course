@@ -1,0 +1,4 @@
+input  = /home/wion/Yocto/yocto-introduction-course/03-kernel/boot-files/bcm2711-rpi-4-b.dtb
+output = /home/wion/Yocto/linux/build/bcm2711-rpi-4-b-disable-bt-test.dtb
+overlay[0] = /home/wion/Yocto/yocto-introduction-course/03-kernel/boot-files/overlays/disable-bt.dtbo
+OVERLAY_EXIT_CODE=0

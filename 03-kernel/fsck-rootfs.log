@@ -1,0 +1,27 @@
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+
+       11143 inodes used (4.86%, out of 229376)
+           1 non-contiguous file (0.0%)
+          10 non-contiguous directories (0.1%)
+             # of inodes with ind/dind/tind blocks: 0/0/0
+             Extent depth histogram: 10168
+      123360 blocks used (13.45%, out of 917248)
+           0 bad blocks
+           1 large file
+
+        8685 regular files
+        1382 directories
+           8 character device files
+           0 block device files
+           0 fifos
+           1 link
+        1059 symbolic links (959 fast symbolic links)
+           0 sockets
+------------
+       11135 files
+EXT4_FSCK_EXIT_CODE=0

@@ -1,0 +1,2 @@
+/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+SYSTEMD_FIX_EXIT_CODE=0

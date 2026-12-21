@@ -1,0 +1,40 @@
+=== MODULE 03 - THE LINUX KERNEL ===
+=== BUILD DATE ===
+2026-12-21T17:22:23+01:00
+=== HOST ARCHITECTURE ===
+x86_64
+=== KERNEL REPOSITORY ===
+origin	https://github.com/raspberrypi/linux.git (fetch)
+origin	https://github.com/raspberrypi/linux.git (push)
+=== KERNEL COMMIT ===
+04e2f7d34355570454fa70d8d35d8da85e7307f4
+=== KERNEL VERSION ===
+6.18.68
+=== KERNEL RELEASE ===
+6.18.68-v8-javier-mainar
+=== CROSS COMPILER ===
+aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+=== LINKER ===
+GNU ld (GNU Binutils for Ubuntu) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
+=== BUILD VARIABLES ===
+ARCH=arm64
+CROSS_COMPILE=aarch64-linux-gnu-
+LOCALVERSION=
+BUILD_JOBS=12
+=== AVAILABLE MEMORY ===
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.1Gi       1.4Gi       155Mi        28Gi        29Gi
+Swap:          8.0Gi       2.4Mi       8.0Gi
+=== AVAILABLE DISK SPACE ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  676G  437G  205G  69% /
+=== CONFIGURATION CHANGES ===
+ LOCALVERSION "-v8" -> "-v8-javier-mainar"

@@ -1,0 +1,44 @@
+=== MODULE 03 - BUILD VERIFICATION ===
+=== VERIFICATION DATE ===
+2026-12-21T17:30:55+01:00
+=== BUILD RESULT ===
+BUILD_EXIT_CODE=0
+=== KERNEL COMMIT ===
+04e2f7d34355570454fa70d8d35d8da85e7307f4
+=== KERNEL RELEASE ===
+6.18.68-v8-javier-mainar
+=== KERNEL IMAGE ===
+-rw-rw-r-- 1 wion wion 28M Dec 21 17:24 build/arch/arm64/boot/Image
+build/arch/arm64/boot/Image: Linux kernel ARM64 boot executable Image, little-endian, 4K pages
+=== KERNEL ELF ===
+-rwxrwxr-x 1 wion wion 37M Dec 21 17:24 build/vmlinux
+build/vmlinux: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), statically linked, BuildID[sha1]=999877129c016261d47b4ad8b1ad2e0241a23da5, not stripped
+=== ELF HEADER ===
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0xffffffc080000000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          37870024 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         4
+  Size of section headers:           64 (bytes)
+  Number of section headers:         39
+  Section header string table index: 38
+=== RASPBERRY PI 4 DEVICE TREE ===
+-rw-rw-r-- 1 wion wion 56K Dec 18 02:52 build/arch/arm64/boot/dts/broadcom/bcm2711-rpi-4-b.dtb
+=== NUMBER OF KERNEL MODULES ===
+1938
+=== BUILD DIRECTORY SIZE ===
+1.3G	build
+=== CONFIGURATION CHANGES ===
+ LOCALVERSION "-v8" -> "-v8-javier-mainar"
